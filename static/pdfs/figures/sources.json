@@ -1,156 +1,134 @@
 [
   {
     "file": "static/pdfs/figures/figure-01-overview.pdf",
-    "title": "Overview of CyberClear",
+    "title": "CyberClear task overview",
     "source": "static/pdfs/paper.pdf",
     "source_page": 2,
     "crop_points_top_left": [
       106.5,
-      141.2058,
+      185.8638,
       505.4977,
-      234.355
-    ],
-    "width": 398.9977,
-    "height": 93.1492
+      279.013
+    ]
   },
   {
     "file": "static/pdfs/figures/figure-02-construction.pdf",
-    "title": "The construction pipeline of CyberClear",
+    "title": "The four stages of benchmark construction",
     "source": "static/pdfs/paper.pdf",
     "source_page": 4,
     "crop_points_top_left": [
       106.5,
-      204.7796,
+      271.7726,
       505.4955,
-      351.778
-    ],
-    "width": 398.9955,
-    "height": 146.9984
+      418.771
+    ]
   },
   {
     "file": "static/pdfs/figures/figure-03-attack-behaviors.pdf",
-    "title": "Distribution of attack behaviors",
+    "title": "Distribution of attack behaviors across the dataset",
     "source": "static/pdfs/paper.pdf",
     "source_page": 5,
     "crop_points_top_left": [
       324.301,
-      448.3684,
+      505.8964,
       505.4936,
-      563.282
-    ],
-    "width": 181.1926,
-    "height": 114.9136
+      620.81
+    ]
   },
   {
     "file": "static/pdfs/figures/figure-04-cyberprovenance.pdf",
-    "title": "Overview of CyberProvenance",
+    "title": "The log analysis, attack validation and checking workflow in CyberProvenance",
     "source": "static/pdfs/paper.pdf",
     "source_page": 6,
     "crop_points_top_left": [
       106.5,
-      160.7167,
+      214.4177,
       505.5009,
-      264.428
-    ],
-    "width": 399.0009,
-    "height": 103.7113
+      318.129
+    ]
   },
   {
     "file": "static/pdfs/figures/figure-05-difficulty.pdf",
-    "title": "Average semantic scores across difficulty levels",
+    "title": "Semantic scores by difficulty and backbone",
     "source": "static/pdfs/paper.pdf",
     "source_page": 8,
     "crop_points_top_left": [
       106.5,
-      494.5851,
+      527.4622,
       505.4989,
-      617.06
-    ],
-    "width": 398.9989,
-    "height": 122.4749
+      649.937
+    ]
   },
   {
-    "file": "static/pdfs/figures/figure-06-case-study.pdf",
-    "title": "Case study comparing AgentVerse and CyberProvenance",
-    "source": "static/pdfs/paper.pdf",
-    "source_page": 9,
-    "crop_points_top_left": [
-      106.5,
-      80.3599,
-      505.4922,
-      221.037
-    ],
-    "width": 398.9922,
-    "height": 140.6771
-  },
-  {
-    "file": "static/pdfs/figures/figure-07-attack-stages.pdf",
-    "title": "Average semantic scores across attack stage levels",
+    "file": "static/pdfs/figures/figure-06-attack-stages.pdf",
+    "title": "Single-stage and multi-stage semantic scores",
     "source": "static/pdfs/paper.pdf",
     "source_page": 9,
     "crop_points_top_left": [
       333.747,
-      303.0054,
+      149.0364,
       493.5634,
-      441.97
-    ],
-    "width": 159.8164,
-    "height": 138.9646
+      288.001
+    ]
+  },
+  {
+    "file": "static/pdfs/figures/figure-07-case-study.pdf",
+    "title": "Audit evidence, the reference graph and both system outputs",
+    "source": "static/pdfs/paper.pdf",
+    "source_page": 9,
+    "crop_points_top_left": [
+      106.5,
+      311.2709,
+      505.4922,
+      451.948
+    ]
   },
   {
     "file": "static/pdfs/figures/figure-08-human-consistency.pdf",
-    "title": "Consistency with human judgments",
+    "title": "Agreement between the automated judge and two human reviewers",
     "source": "static/pdfs/paper.pdf",
-    "source_page": 17,
+    "source_page": 18,
     "crop_points_top_left": [
       106.5,
       80.3623,
       505.4897,
       290.321
-    ],
-    "width": 398.9897,
-    "height": 209.9587
+    ]
   },
   {
     "file": "static/pdfs/figures/figure-09-code-difficulty.pdf",
-    "title": "Code-level similarity across difficulty levels",
+    "title": "Code similarity for easy, medium and hard instances",
     "source": "static/pdfs/paper.pdf",
-    "source_page": 18,
+    "source_page": 19,
     "crop_points_top_left": [
       106.5,
       80.3554,
       505.5026,
       396.294
-    ],
-    "width": 399.0026,
-    "height": 315.9386
+    ]
   },
   {
     "file": "static/pdfs/figures/figure-10-code-stages.pdf",
-    "title": "Code-level similarity across attack stage levels",
+    "title": "Code similarity by attack stage",
     "source": "static/pdfs/paper.pdf",
-    "source_page": 18,
+    "source_page": 19,
     "crop_points_top_left": [
       106.5,
-      451.2482,
+      449.2302,
       505.4842,
-      601.191
-    ],
-    "width": 398.9842,
-    "height": 149.9428
+      599.173
+    ]
   },
   {
     "file": "static/pdfs/figures/table-03-main-results.pdf",
-    "title": "Main experimental results on CyberClear",
+    "title": "Main results on CyberClear",
     "source": "static/pdfs/paper.pdf",
     "source_page": 7,
     "crop_points_top_left": [
-      108.0,
-      181.0,
-      504.0,
-      691.0
-    ],
-    "width": 396.0,
-    "height": 510.0
+      108,
+      170,
+      504,
+      680
+    ]
   }
 ]

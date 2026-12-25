@@ -19,7 +19,7 @@ const types = {
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.csv': 'text/csv; charset=utf-8', '.tex': 'text/plain; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8',
-  '.pdf': 'application/pdf'
+  '.ttf': 'font/ttf', '.bib': 'text/plain; charset=utf-8', '.pdf': 'application/pdf'
 };
 const server = createServer(async (req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
