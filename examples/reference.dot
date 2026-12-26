@@ -1,0 +1,10 @@
+digraph CaseStudy {
+  graph [rankdir=LR, bgcolor="transparent", nodesep=0.5, ranksep=0.6]
+  node [shape=box, style="rounded,filled", fillcolor="#E5F7F6", color="#187A79", fontname="Helvetica"]
+  edge [color="#147C75", fontname="Helvetica", fontsize=10]
+  python3 -> bash [label="launches"]
+  bash -> stty [label="launches"]
+  bash -> chmod [label="launches"]
+  file [label="linpeas.sh", shape=note, fillcolor="#E7F0FE", color="#345D9C"]
+  chmod -> file [label="changes permissions"]
+}

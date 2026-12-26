@@ -1,73 +1,121 @@
-# CyberClear
+<div align="center">
+  <img src="assets/mark.svg" width="72" alt="">
+  <h1>CyberClear</h1>
+  <p><strong>A Benchmark for LLM Agent Systems on APT Attack Chain Provenance</strong></p>
+  <p>International Conference on Learning Representations · ICLR 2027</p>
+  <p>Qi Chen<sup>1,*</sup> · Fushuo Huo<sup>1,†</sup> · Hangli Shen<sup>1,*</sup> · Jingcai Guo<sup>2</sup> · Shuhao Li<sup>3</sup> · Guang Cheng<sup>1</sup></p>
+  <p><sup>1</sup> School of Cyber Science and Engineering, Southeast University<br>
+  <sup>2</sup> The Hong Kong Polytechnic University · <sup>3</sup> Zhongguancun Laboratory</p>
+  <p><sup>*</sup> Equal contribution · <sup>†</sup> Correspondence to <a href="mailto:fushuohuo@seu.edu.cn">Fushuo Huo</a></p>
+  <p><a href="https://cyberclear-bench.github.io/cyberclear/">Project page</a> · <a href="paper/CyberClear.pdf">Main paper</a> · <a href="https://arxiv.org/abs/2609.32424">arXiv</a> · <a href="https://huggingface.co/datasets/CyberClear/CyberClear">Dataset</a> · <a href="data/results.csv">Results</a> · <a href="paper/CyberClear.bib">BibTeX</a></p>
+</div>
 
-**A Benchmark for LLM Agent Systems on APT Attack Chain Provenance**  
-International Conference on Learning Representations (ICLR), 2027
+CyberClear measures how well language model agents can reconstruct an attack from defender logs. A successful reconstruction connects events to their evidence, preserves the order of actions and identifies causal links among processes, accounts, files and network resources.
 
-Qi Chen\*, Fushuo Huo†, Hangli Shen\*, Jingcai Guo, Shuhao Li and Guang Cheng  
-\* Equal contribution · † Corresponding author, [Fushuo Huo](mailto:fushuohuo@seu.edu.cn)
+| Difficulty | Cases | Steps | Log files per case | Mean characters |
+| --- | ---: | --- | ---: | ---: |
+| Easy | 318 | Single | 1–12 | 1.70M |
+| Medium | 122 | Multiple | 1–24 | 1.56M |
+| Hard | 10 | Multiple | 79–92 | 32.5M |
 
-[Project page](https://cyberclear-bench.github.io/cyberclear/) · [Conference paper](static/pdfs/paper.pdf) · [arXiv](https://arxiv.org/abs/2609.32424) · [Hugging Face dataset](https://huggingface.co/datasets/CyberClear/CyberClear) · [Results CSV](static/data/results.csv) · [BibTeX](static/pdfs/cyberclear.bib)
+The benchmark covers 89 distinct technique sets across 450 cases. The paper introduces CyberProvenance, which combines evidence collection, validation in an isolated environment and targeted revision.
 
-CyberClear asks whether an agent can reconstruct an attack chain from defender logs without prior attack clues. Its 450 cases cover 89 attack behaviors. The paper also presents CyberProvenance, a system that combines evidence collection, execution-based validation and iterative correction.
+![CyberProvenance workflow](assets/figures/framework.png)
 
-This repository contains the static project website, paper, figures and reported results. The dataset is hosted separately on Hugging Face. The site's GitHub link points to the website source.
+Repository
+----------
 
-## Preview
+This repository contains the static website, published tables, case diagrams, and a standalone Python toolkit for dataset access and score aggregation. The toolkit works with existing assessments. It does not run the agents, execute attack steps, or assign semantic judgments. The full log archive is hosted separately on [Hugging Face](https://huggingface.co/datasets/CyberClear/CyberClear).
 
-Open `index.html` directly, or start a local server with Node.js 18 or later.
+The [local reading edition](paper/CyberClear.pdf) contains pages 1–10, with a redrawn version of the process graphs in Figure 7. The [arXiv record](https://arxiv.org/abs/2609.32424) links to the full paper.
 
-```sh
-npm run dev
-```
+Website
+-------
 
-Open [localhost on port 8000](http://localhost:8000/). To use another port, run `npm run dev -- --port 8100`. No installation or build step is required. The page uses bundled fonts and figures. External resources such as arXiv and Hugging Face require internet access.
+Open [index.html](index.html) directly in a browser. The site includes all styles, fonts, figures, result tables and citation data. Only external resources require a network connection.
 
-## Explore the results
-
-- Select a backbone to compare the 11 frameworks. On narrow screens, choose a single metric or select **All metrics**.
-- Select a column header to cycle between descending score, ascending score and paper order.
-- The interactive table highlights the highest value in each column **for the selected backbone**. The original [Table 3 PDF](static/pdfs/figures/table-03-main-results.pdf) highlights the best value **across all backbones**.
-- The CSV contains all 33 rows and all nine metrics at the paper's printed precision. These scores are transcribed from the paper. The website does not rerun experiments.
-- Select a figure for a larger view. Use the zoom control or open the vector PDF. Escape closes the viewer.
-
-## Files
-
-| Path | Purpose |
-| --- | --- |
-| `index.html` | Article content, metadata, links, figure captions and copyable BibTeX |
-| `static/css/index.css` | Page design, responsive layouts and print styles |
-| `static/js/index.js` | Navigation, figures, table sorting and citation copying |
-| `static/pdfs/paper.pdf` | Complete 43-page conference manuscript |
-| `static/pdfs/figures/` | Original figures and main table, with page and crop metadata in `sources.json` |
-| `static/images/figures/` | Local previews paired with the vector PDFs |
-| `static/data/results.csv`, `static/js/results.js` | Download and browser versions of Table 3 |
-| `static/pdfs/cyberclear.bib` | Downloadable conference citation |
-
-## Maintain the page
-
-Run `npm test` to check local assets, anchors, figure links, author metadata, the two BibTeX copies and the two copies of all 297 scores. The test requires no network access.
-
-For a revised paper, replace the manuscript and inspect the position of Table 3. Adjust the page, crop, model order and framework list in `tools/sync_results.py` if the layout changes. To regenerate the table PDF, CSV and browser data, use Python 3 with PyMuPDF.
+For local HTTP access, run the following command from the repository root and visit [localhost](http://127.0.0.1:8000/).
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install PyMuPDF
-.venv/bin/python tools/sync_results.py
-npm test
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-For an updated figure, replace the standalone PDF and its corresponding PNG preview. Record any page or crop changes in `static/pdfs/figures/sources.json`. For example, with Poppler installed, the overview preview can be regenerated with the following command.
+For GitHub Pages, publish the repository root from your chosen branch. Relative paths support project subdirectories. A static host needs only `index.html`, `assets/`, `data/` and `paper/`. Keep local dataset files outside the public directory.
+
+The behavior catalog accepts an ID, name or ATT&CK technique. In the results table, select a backbone and a metric group. Select a column repeatedly to cycle through both sort directions and the printed order. Highlighted values include ties within the current view. On narrow screens, the metric selector displays one score at a time.
+
+Reported results
+----------------
+
+The tables preserve the values printed in the paper. Every row of [results.csv](data/results.csv) identifies an agent framework and its backbone. The three main backbones account for 33 rows and the two additional backbones account for 22.
+
+| File | Content | Paper |
+| --- | --- | --- |
+| [splits.csv](data/splits.csv) | Difficulty and log volume | Table 2 |
+| [results.csv](data/results.csv) | 55 framework and backbone pairs, nine scores each | Tables 3 and 6 |
+| [variability.csv](data/variability.csv) | Four-run means and standard deviations | Table 4 |
+| [ablation.csv](data/ablation.csv) | Component ablations on GPT-5.6-Terra | Table 5 |
+| [tools.csv](data/tools.csv) | Methods with shared validation tools | Table 7 |
+| [agreement.csv](data/agreement.csv) | Human and automated score correlations, inter-rater agreement | Figure 8 and Table 8 |
+| [usage.csv](data/usage.csv) | Token counts in millions and reported inference costs | Table 9 |
+| [behaviors.csv](data/behaviors.csv) | 46 single-technique and 43 composite behaviors | Table 10 |
+| [coverage.csv](data/coverage.csv) | Coverage by behavior and framework on GPT-5.6-Terra | Table 11 |
+
+A coverage value of 1 indicates that at least 80% of the corresponding graphs compiled. A value of 0 indicates a lower compilation rate. The [reference](examples/reference.dot) and [AgentVerse](examples/agentverse.dot) examples isolate the process and file relations in the case study.
+
+Python toolkit
+--------------
+
+Use Python 3.10 or later. All commands use the standard library and run from the repository root.
 
 ```sh
-pdftocairo -png -singlefile -scale-to 2300 static/pdfs/figures/figure-01-overview.pdf static/images/figures/figure-01-overview
+python3 -m cyberclear rank --model GPT-5.6-Terra --metric Strict
+python3 -m cyberclear score examples/assessments.jsonl
+python3 -m unittest discover -s tests -v
 ```
 
-Update the paper cover with `pdftocairo -png -f 1 -l 1 -scale-to 850 -singlefile static/pdfs/paper.pdf static/images/cover`. If the citation changes, keep the BibTeX block in `index.html` and `static/pdfs/cyberclear.bib` in sync.
+The example assessments are synthetic unit examples. The ranking command reads the paper’s reported scores. The score command reads one independent assessment per case. See [the input specification](examples/README.md) for field definitions and a worked calculation.
 
-## GitHub Pages
+<h3>Dataset access</h3>
 
-The site uses relative asset paths and is ready to serve from the root of the `master` branch of [CyberClear-Bench/cyberclear](https://github.com/CyberClear-Bench/cyberclear). Keep `index.html`, `.nojekyll` and `static/` at the repository root. If using an existing clone, keep its `.git` directory. Review the changes with `git status` before committing. If you host the site elsewhere, update the canonical, citation, Open Graph and structured metadata URLs.
+Place [dataset.jsonl](https://huggingface.co/datasets/CyberClear/CyberClear/resolve/main/dataset.jsonl) and [samples.zip](https://huggingface.co/datasets/CyberClear/CyberClear/resolve/main/samples.zip) in a local directory such as `../corpus`. An extracted `samples/` directory also works. The reader gives the ZIP priority when both are present. A metadata-only inspection needs just the JSONL index.
 
-## Credits
+```sh
+python3 -m cyberclear inspect ../corpus
+python3 -m cyberclear inspect ../corpus --verify
+```
 
-Adapted from the [CyberClear project page](https://github.com/CyberClear-Bench/cyberclear), the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template) and [Nerfies](https://nerfies.github.io/). Website design is provided under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The redesign includes a new overview diagram, responsive figures and an interactive results table. Paper and figure rights remain with their respective authors. Inter and Space Grotesk are bundled with their SIL Open Font Licenses in `static/fonts/`. Product names and marks belong to their respective owners.
+Verification reads every designated log and checks that each reference graph decodes to nonempty text. It leaves all files in place. The log iterator yields a zero-based file index and a text chunk. It handles UTF-8 and byte-order-marked UTF-16. Each chunk belongs to one file and may end partway through a line. Reference graphs are available separately for evaluation.
+
+```python
+from cyberclear import Dataset
+
+dataset = Dataset("../corpus")
+case = next(iter(dataset))
+characters = sum(len(text) for index, text in dataset.chunks(case, size=65536))
+print(case, characters)
+```
+
+<h3>Updating the website</h3>
+
+After editing the source CSV files, rebuild the offline browser data and run the checks.
+
+```sh
+python3 -m cyberclear.build
+python3 -m unittest discover -s tests
+```
+
+[Inter](assets/fonts/inter-OFL.txt) and [Manrope](assets/fonts/manrope-OFL.txt) are distributed under the SIL Open Font License. The figures and tables come from the CyberClear paper.
+
+Citation
+--------
+
+```bibtex
+@inproceedings{chen2027cyberclear,
+  title = {{CyberClear}: A Benchmark for {LLM} Agent Systems on {APT} Attack Chain Provenance},
+  author = {Chen, Qi and Huo, Fushuo and Shen, Hangli and Guo, Jingcai and Li, Shuhao and Cheng, Guang},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://cyberclear-bench.github.io/cyberclear/}
+}
+```

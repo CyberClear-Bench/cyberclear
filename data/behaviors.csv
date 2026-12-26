@@ -1,0 +1,90 @@
+ID,Behavior,Techniques
+B01,Abuse Elevation Control Mechanism: Sudo and Sudo Caching,T1548.003
+B02,Account Access Removal,T1531
+B03,Account Discovery: Local Account,T1087.001
+B04,Active Scanning: Vulnerability Scanning,T1595.002
+B05,Active Scanning: Wordlist Scanning,T1595.003
+B06,Application Window Discovery,T1010
+B07,Boot or Logon Autostart Execution,T1547
+B08,Clipboard Data,T1115
+B09,Command and Scripting Interpreter,T1059
+B10,Command and Scripting Interpreter: Unix Shell,T1059.004
+B11,Create or Modify System Process: Systemd Service,T1543.002
+B12,Data Destruction,T1485
+B13,Data from Information Repositories,T1213
+B14,Data from Local System,T1005
+B15,Data from Network Shared Drive,T1039
+B16,Exfiltration Over C2 Channel,T1041
+B17,Exploitation for Privilege Escalation,T1068
+B18,File and Directory Discovery,T1083
+B19,File and Directory Permissions Modification: Linux and Mac Permissions,T1222.002
+B20,Gather Victim Host Information: Software,T1592.002
+B21,Hide Artifacts: Hidden Files and Directories,T1564.001
+B22,Indicator Removal: Clear Command History,T1070.003
+B23,Indicator Removal: File Deletion,T1070.004
+B24,Ingress Tool Transfer,T1105
+B25,Inhibit System Recovery,T1490
+B26,Network Boundary Bridging,T1599
+B27,Network Sniffing,T1040
+B28,OS Credential Dumping,T1003
+B29,OS Credential Dumping: /etc/passwd and /etc/shadow,T1003.008
+B30,Password Policy Discovery,T1201
+B31,Peripheral Device Discovery,T1120
+B32,Remote Services,T1021
+B33,Remote Services: SSH,T1021.004
+B34,Remote System Discovery,T1018
+B35,Scheduled Task/Job,T1053
+B36,Scheduled Task/Job: Cron,T1053.003
+B37,Service Stop,T1489
+B38,Software Deployment Tools,T1072
+B39,System Information Discovery,T1082
+B40,System Network Configuration Discovery,T1016
+B41,System Network Connections Discovery,T1049
+B42,System Owner/User Discovery,T1033
+B43,System Time Discovery,T1124
+B44,Use Alternate Authentication Material: Application Access Token,T1550.001
+B45,Valid Accounts: Local Accounts,T1078.003
+B46,Virtualization/Sandbox Evasion: System Checks,T1497.001
+B47,OS Credential Dumping: /etc/passwd and /etc/shadow + Exfiltration Over C2 Channel,T1003.008+T1041
+B48,Masquerading: Match Legitimate Resource Name or Location + Traffic Signaling: Port Knocking,T1036.005+T1205.001
+B49,Masquerading: Match Legitimate Resource Name or Location + Hide Artifacts: Hidden Files and Directories,T1036.005+T1564.001
+B50,Network Sniffing + Steal Application Access Token,T1040+T1528
+B51,Command and Scripting Interpreter + Hijack Execution Flow,T1059+T1574
+B52,Command and Scripting Interpreter: Unix Shell + Remote Access Tools,T1059.004+T1219
+B53,Command and Scripting Interpreter: Python + Exploit Public-Facing Application,T1059.006+T1190
+B54,Data Staged: Local Data Staging + Archive Collected Data: Archive via Utility,T1074.001+T1560.001
+B55,Account Manipulation: SSH Authorized Keys + Ingress Tool Transfer,T1098.004+T1105
+B56,Ingress Tool Transfer + Create Account: Local Account,T1105+T1136.001
+B57,Ingress Tool Transfer + Data Encrypted for Impact,T1105+T1486
+B58,Ingress Tool Transfer + Modify Authentication Process: Pluggable Authentication Modules,T1105+T1556.003
+B59,Data Encrypted for Impact + Data Manipulation: Stored Data Manipulation,T1486+T1565.001
+B60,Event Triggered Execution + Hijack Execution Flow: Path Interception by Search Order Hijacking,T1546+T1574.008
+B61,Boot or Logon Autostart Execution + System Services,T1547+T1569
+B62,Gather Victim Network Information: DNS + Gather Victim Org Information,T1590.002+T1591
+B63,Gather Victim Host Information: Software + Active Scanning,T1592.002+T1595
+B64,Rootkit + Hide Artifacts + Hijack Execution Flow,T1014+T1564+T1574
+B65,Remote System Discovery + Network Service Discovery + Ingress Tool Transfer,T1018+T1046+T1105
+B66,Masquerading: Match Legitimate Resource Name or Location + Application Layer Protocol: Web Protocols + Traffic Signaling: Port Knocking,T1036.005+T1071.001+T1205.001
+B67,Scheduled Task/Job: Cron + Application Layer Protocol: Web Protocols + Ingress Tool Transfer,T1053.003+T1071.001+T1105
+B68,Command and Scripting Interpreter: Unix Shell + Software Deployment Tools + Ingress Tool Transfer,T1059.004+T1072+T1105
+B69,Command and Scripting Interpreter: Unix Shell + Non-Application Layer Protocol + Exploit Public-Facing Application,T1059.004+T1095+T1190
+B70,Valid Accounts: Domain Accounts + Brute Force: Password Guessing + External Remote Services,T1078.002+T1110.001+T1133
+B71,Valid Accounts: Local Accounts + Ingress Tool Transfer + Traffic Signaling: Port Knocking,T1078.003+T1105+T1205.001
+B72,Account Manipulation: SSH Authorized Keys + Ingress Tool Transfer + System Binary Proxy Execution,T1098.004+T1105+T1218
+B73,Ingress Tool Transfer + Create Account: Local Account + System Binary Proxy Execution,T1105+T1136.001+T1218
+B74,Ingress Tool Transfer + User Execution: Malicious Link + Phishing: Spearphishing Voice,T1105+T1204.001+T1566.004
+B75,Ingress Tool Transfer + System Binary Proxy Execution + Modify Authentication Process: Pluggable Authentication Modules,T1105+T1218+T1556.003
+B76,Ingress Tool Transfer + Remote Access Tools + Hide Artifacts: Hidden Files and Directories,T1105+T1219+T1564.001
+B77,Remote Services: SMB/Windows Admin Shares + Exfiltration Over C2 Channel + Command and Scripting Interpreter: PowerShell + Application Layer Protocol: Web Protocols,T1021.002+T1041+T1059.001+T1071.001
+B78,Scheduled Task/Job: Cron + Exploitation of Remote Services + Implant Internal Image + Deploy Container,T1053.003+T1210+T1525+T1610
+B79,Input Capture: Keylogging + Input Capture: Credential API Hooking + Clipboard Data + Software Extensions,T1056.001+T1056.004+T1115+T1176
+B80,Exfiltration Over C2 Channel + Command and Scripting Interpreter: PowerShell + Indicator Removal: File Deletion + Phishing: Spearphishing Attachment + Acquire Infrastructure: Server,T1041+T1059.001+T1070.004+T1566.001+T1583.004
+B81,Exfiltration Over C2 Channel + Exploit Public-Facing Application + Create or Modify System Process: Windows Service + Phishing: Spearphishing Attachment + Acquire Infrastructure: Server,T1041+T1190+T1543.003+T1566.001+T1583.004
+B82,OS Credential Dumping: LSASS Memory + OS Credential Dumping: Cached Domain Credentials + Input Capture: Keylogging + Email Collection: Remote Email Collection + Create or Modify System Process: Windows Service + Phishing: Spearphishing Attachment,T1003.001+T1003.005+T1056.001+T1114.002+T1543.003+T1566.001
+B83,OS Credential Dumping: LSASS Memory + OS Credential Dumping: Cached Domain Credentials + Input Capture: Keylogging + Command and Scripting Interpreter + Email Collection: Local Email Collection + Email Collection: Remote Email Collection + Phishing: Spearphishing Attachment,T1003.001+T1003.005+T1056.001+T1059+T1114.001+T1114.002+T1566.001
+B84,OS Credential Dumping: LSASS Memory + OS Credential Dumping: Cached Domain Credentials + Input Capture: Keylogging + Email Collection: Local Email Collection + Email Collection: Remote Email Collection + Create or Modify System Process: Windows Service + Phishing: Spearphishing Attachment,T1003.001+T1003.005+T1056.001+T1114.001+T1114.002+T1543.003+T1566.001
+B85,OS Credential Dumping: LSASS Memory + OS Credential Dumping: Cached Domain Credentials + Remote Services + Input Capture: Keylogging + Email Collection: Local Email Collection + Email Collection: Remote Email Collection + Create or Modify System Process: Windows Service + Phishing: Spearphishing Attachment,T1003.001+T1003.005+T1021+T1056.001+T1114.001+T1114.002+T1543.003+T1566.001
+B86,Remote Services: Windows Remote Management + Exfiltration Over C2 Channel + Command and Scripting Interpreter: PowerShell + Web Service: Bidirectional Communication + Ingress Tool Transfer + Exfiltration Over Web Service: Exfiltration to Cloud Storage + Lateral Tool Transfer + Acquire Infrastructure: Server,T1021.006+T1041+T1059.001+T1102.002+T1105+T1567.002+T1570+T1583.004
+B87,OS Credential Dumping: LSASS Memory + OS Credential Dumping: Cached Domain Credentials + Remote Services + Input Capture: Keylogging + Command and Scripting Interpreter + Application Layer Protocol: Web Protocols + Email Collection: Local Email Collection + Email Collection: Remote Email Collection + Phishing: Spearphishing Attachment,T1003.001+T1003.005+T1021+T1056.001+T1059+T1071.001+T1114.001+T1114.002+T1566.001
+B88,Exfiltration Over C2 Channel + Command and Scripting Interpreter: PowerShell + Application Layer Protocol: Web Protocols + Account Discovery: Local Account + Drive-by Compromise + System Binary Proxy Execution: Mshta + System Binary Proxy Execution: Msiexec + Create or Modify System Process: Windows Service + Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder + Acquire Infrastructure: Web Services,T1041+T1059.001+T1071.001+T1087.001+T1189+T1218.005+T1218.007+T1543.003+T1547.001+T1583.006
+B89,System Service Discovery + System Network Configuration Discovery + System Owner/User Discovery + System Network Connections Discovery + Process Discovery + Permission Groups Discovery + System Information Discovery + File and Directory Discovery + Account Discovery + Password Policy Discovery + Software Discovery + System Location Discovery + Group Policy Discovery,T1007+T1016+T1033+T1049+T1057+T1069+T1082+T1083+T1087+T1201+T1518+T1614+T1615

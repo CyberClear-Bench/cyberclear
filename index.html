@@ -1,552 +1,398 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CyberClear: A Benchmark for LLM Agent Systems on APT Attack Chain Provenance</title>
-  <meta name="description" content="Can LLM agents reconstruct an APT attack chain from defender logs alone? Explore CyberClear’s 450 cases, the CyberProvenance method and results for 11 agent configurations.">
-  <meta name="author" content="Qi Chen, Fushuo Huo, Hangli Shen, Jingcai Guo, Shuhao Li, Guang Cheng">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="canonical" href="https://cyberclear-bench.github.io/cyberclear/">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="CyberClear">
-  <meta property="og:title" content="CyberClear: A Benchmark for LLM Agent Systems on APT Attack Chain Provenance">
-  <meta property="og:description" content="Can LLM agents reconstruct an APT attack chain from defender logs alone? Explore CyberClear’s 450 cases, the CyberProvenance method and results for 11 agent configurations.">
-  <meta property="og:url" content="https://cyberclear-bench.github.io/cyberclear/">
-  <meta property="og:image" content="https://cyberclear-bench.github.io/cyberclear/static/images/figures/figure-02-construction.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="citation_title" content="CyberClear: A Benchmark for LLM Agent Systems on APT Attack Chain Provenance">
-  <meta name="citation_author" content="Qi Chen">
-  <meta name="citation_author" content="Fushuo Huo">
-  <meta name="citation_author" content="Hangli Shen">
-  <meta name="citation_author" content="Jingcai Guo">
-  <meta name="citation_author" content="Shuhao Li">
-  <meta name="citation_author" content="Guang Cheng">
-  <meta name="citation_conference_title" content="International Conference on Learning Representations">
-  <meta name="citation_publication_date" content="2027">
-  <meta name="citation_pdf_url" content="https://cyberclear-bench.github.io/cyberclear/static/pdfs/paper.pdf">
-  <link rel="icon" type="image/svg+xml" href="static/images/cyberclear.svg">
-  <link rel="preload" as="font" type="font/ttf" href="static/fonts/Inter_400Regular.ttf" crossorigin>
-  <link rel="preload" as="font" type="font/ttf" href="static/fonts/Inter_700Bold.ttf" crossorigin>
-  <link rel="stylesheet" href="static/css/index.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "headline": "CyberClear: A Benchmark for LLM Agent Systems on APT Attack Chain Provenance",
-  "name": "CyberClear: A Benchmark for LLM Agent Systems on APT Attack Chain Provenance",
-  "author": [
-    {
-      "@type": "Person",
-      "name": "Qi Chen",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "School of Cyber Science and Engineering, Southeast University"
-      }
-    },
-    {
-      "@type": "Person",
-      "name": "Fushuo Huo",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "School of Cyber Science and Engineering, Southeast University"
-      }
-    },
-    {
-      "@type": "Person",
-      "name": "Hangli Shen",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "School of Cyber Science and Engineering, Southeast University"
-      }
-    },
-    {
-      "@type": "Person",
-      "name": "Jingcai Guo",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "The Hong Kong Polytechnic University"
-      }
-    },
-    {
-      "@type": "Person",
-      "name": "Shuhao Li",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "Zhongguancun Laboratory"
-      }
-    },
-    {
-      "@type": "Person",
-      "name": "Guang Cheng",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "School of Cyber Science and Engineering, Southeast University"
-      }
-    }
-  ],
-  "abstract": "Large language model (LLM) agents have demonstrated promising capabilities in cybersecurity tasks, yet their ability to reconstruct complete Advanced Persistent Threat (APT) attack campaigns from complex security logs remains largely unexplored. Existing cybersecurity benchmarks for agents mainly focus on vulnerability discovery, exploitation, and security analysis tasks, leaving the evaluation of attack chain provenance under realistic security logs insufficiently studied. To address this gap, we introduce CyberClear, a benchmark for evaluating LLM agents and advanced agent systems on APT attack chain provenance from long-context security logs. CyberClear covers both single-step attacks and multi-stage attack chains, requiring agents to identify attack evidence, infer attack progression, and generate provenance graphs containing entities, causal relationships, MITRE ATT&CK techniques, and forensic evidence. To enable comprehensive evaluation, we develop an evaluation method tailored to APT attack chain provenance. Unlike conventional text similarity metrics that focus on surface-level matching, our evaluation examines whether reconstructed graphs preserve the semantics of attack chains across single-step behavior correctness, multi-step behavior identification, temporal and causal consistency, entity and relationship fidelity, and overall attack narrative consistency. Advanced multi-agent systems powered by state-of-the-art LLMs still struggle on CyberClear, motivating us to propose CyberProvenance, an agent cyber harness designed for multi-agents that augments LLM agents with evidence accumulation, execution-based validation, and feedback-guided refinement mechanisms for reliable attack-chain provenance. Extensive evaluations on CyberClear demonstrate the effectiveness of CyberProvenance in improving evidence reasoning, execution-grounded validation, and complete APT attack chain reconstruction.",
-  "datePublished": "2027",
-  "isPartOf": {
-    "@type": "PublicationVolume",
-    "name": "International Conference on Learning Representations 2027"
-  },
-  "url": "https://cyberclear-bench.github.io/cyberclear/",
-  "encoding": {
-    "@type": "MediaObject",
-    "contentUrl": "https://cyberclear-bench.github.io/cyberclear/static/pdfs/paper.pdf",
-    "encodingFormat": "application/pdf"
-  },
-  "associatedMedia": {
-    "@type": "Dataset",
-    "name": "CyberClear",
-    "url": "https://huggingface.co/datasets/CyberClear/CyberClear"
-  }
-}
-  </script>
-  <script defer src="static/js/results.js"></script>
-  <script defer src="static/js/index.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071326">
+<meta name="description" content="CyberClear evaluates how LLM agents reconstruct APT attack chains from defender logs. Explore 450 cases, 89 attack behaviors, and results for 11 agent frameworks.">
+<meta property="og:title" content="CyberClear · ICLR 2027">
+<meta property="og:description" content="A Benchmark for LLM Agent Systems on APT Attack Chain Provenance">
+<meta property="og:type" content="website">
+<title>CyberClear | A Benchmark for LLM Agent Systems on APT Attack Chain Provenance</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/manrope-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/records.js" defer></script>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-  <a href="#main-content" class="skip">Skip to content</a>
-  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
-    <symbol id="i-github" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M12 .5a12 12 0 0 0-3.794 23.387c.6.11.82-.26.82-.577l-.016-2.235c-3.338.725-4.042-1.61-4.042-1.61-.546-1.388-1.334-1.757-1.334-1.757-1.09-.744.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.81 1.305 3.495.998.108-.777.418-1.305.762-1.606-2.666-.303-5.467-1.333-5.467-5.933 0-1.31.47-2.38 1.235-3.22-.124-.304-.535-1.524.117-3.176 0 0 1.008-.323 3.3 1.23a11.52 11.52 0 0 1 6.01 0c2.29-1.553 3.298-1.23 3.298-1.23.653 1.652.242 2.872.118 3.175.768.842 1.234 1.911 1.234 3.22 0 4.61-2.808 5.624-5.481 5.922.432.372.814 1.102.814 2.222l-.014 3.492c0 .32.216.694.825.576A12 12 0 0 0 12 .5Z"/>
-    </symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v7h7M8 13h8m-8 4h6"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
-    <symbol id="i-arxiv" viewBox="0 0 24 24"><path d="M5 2.8 17.1 16l-3.9 4.6M18.9 3.1 6.8 16.8" stroke="#8595ad" stroke-width="2.7"/><path d="M6.2 21 15 10.2l4.6-4.9M4.2 5.9 18.4 21" stroke="#bc3030" stroke-width="2.5"/></symbol>
-    <symbol id="i-quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11 5v6.6C11 16.2 8.5 19 4 20l-1-2.4c3.1-.8 4.6-2.3 4.8-4.8H2V5ZM22 5v6.6C22 16.2 19.5 19 15 20l-1-2.4c3.1-.8 4.6-2.3 4.8-4.8H13V5Z"/></symbol>
-    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></symbol>
-    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6m12-1 3 3"/><circle cx="11.5" cy="11" r="4.2"/></symbol>
-    <symbol id="i-verify" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5l8-3Zm-4 9 3 3 5-5"/></symbol>
-    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
-    <symbol id="i-zoomIn" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7M10.5 7v7"/></symbol>
-    <symbol id="i-zoomOut" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6M7 10.5h7"/></symbol>
-  </svg>
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="github" viewBox="0 0 24 24">
+<path fill="currentColor" stroke="none" d="M12 .7a11.58 11.58 0 0 0-3.66 22.56c.58.1.79-.25.79-.56v-2.15c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.72 1.27 3.38.97.11-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.72 0-1.27.46-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19a11.06 11.06 0 0 1 5.8 0c2.2-1.5 3.17-1.19 3.17-1.19.64 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.19 3.11c0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.14c0 .31.21.67.8.56A11.58 11.58 0 0 0 12 .7Z"/>
+</symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2.5-10-1v14c4-1.5 8-1 10 1 2-2 6-2.5 10-1V5c-4-1.5-8-1-10 1Zm0 0v14"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15.8 4.5v-.6A1.9 1.9 0 0 0 14 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h.5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5 11-12"/></symbol>
+<symbol id="library" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 4.6 17 4.6 17 0v-13m-17 6.4c0 4.6 17 4.6 17 0"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10.5 5.6L12 13 1.5 7.6ZM2 12l10 5.3L22 12M2 16.6 12 22l10-5.4"/></symbol>
+<symbol id="graph" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.8"/><circle cx="18.2" cy="7.2" r="2.8"/><circle cx="6" cy="19" r="2.8"/><circle cx="18.2" cy="17" r="2.8"/><path d="M6 8v8m2.3-9 7.6 8M8.4 17l7.4-7.8"/></symbol>
+<symbol id="logs" viewBox="0 0 24 24"><path d="M6 6h12M6 10h10M6 14h6M6 18h8"/><rect x="2" y="2" width="20" height="20" rx="3"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></symbol>
+<symbol id="brace" viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h2m6-18h2a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-2"/></symbol>
+<symbol id="arxiv" viewBox="0 0 24 24"><path d="M4 3 20 21M19 3l-6 7M5 20l5-6M3 5l15 17" stroke-width="2.1"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2.5 5h19m-19 7h19m-19 7h19"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.5 5.5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5m-14 6v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="select" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="enlarge" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 3v5c0 5-3.4 9.3-9 12-5.6-2.7-9-7-9-12V5ZM8 11.5l3 3 5-5"/></symbol>
+<symbol id="review" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M8 16l1-4L19 2l3 3-10 10ZM16 5l3 3"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><path d="m7 9 5-5 5 5m-10 6 5 5 5-5"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 15v-4m5 4V5m5 10V8"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+</svg>
 
-  <header class="navbar">
-    <div class="wide bar">
-      <a class="brand" href="#overview" aria-label="CyberClear home">
-        <img src="static/images/cyberclear.svg" width="32" height="36" alt="">CyberClear
-      </a>
-      <nav id="navigation" aria-label="Paper sections">
-        <a href="#overview" aria-current="location">Overview</a>
-        <a href="#benchmark">Benchmark</a>
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-        <a href="#analysis">Analysis</a>
-        <a href="#BibTeX">Citation</a>
-      </nav>
-      <div class="nav-end">
-        <a class="github" href="https://github.com/CyberClear-Bench/cyberclear" target="_blank" rel="noopener"
-           aria-label="Website source on GitHub" title="Website source on GitHub"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-github"></use></svg><span>GitHub</span></a>
-        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
-          <svg aria-hidden="true" class="icon menu-open" viewBox="0 0 24 24"><use href="#i-menu"></use></svg><svg aria-hidden="true" class="icon menu-close" viewBox="0 0 24 24"><use href="#i-close"></use></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-  <main id="main-content">
-    <section class="hero publication-header" id="overview" data-section="overview" aria-labelledby="page-title">
-      <div class="circuit" aria-hidden="true"></div>
-      <div class="container introduction">
-        <p class="publication-venue">ICLR 2027</p>
-        <h1 class="publication-title" id="page-title">
-          <span class="wordmark">Cyber<span>Clear</span><span class="sr">:</span></span>
-          <span class="paper-title">A Benchmark for LLM Agent Systems<br class="title-break"> on APT Attack Chain Provenance</span>
-        </h1>
-        <div class="publication-authors">
+<a class="skip" href="#main">Skip to content</a>
+<header id="masthead">
+  <div class="wrap header-bar">
+    <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="37" height="37">CyberClear</a>
+    <nav aria-label="Main" id="nav">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#case-study">Case study</a>
+      <a href="#citation">Citation</a>
+    </nav>
+    <a class="button outline repo" aria-label="GitHub" href="https://github.com/CyberClear-Bench/cyberclear" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+    <button class="menu" aria-label="Open navigation" type="button" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="overview" aria-labelledby="title">
+    <div class="wrap hero-in">
+      <div class="intro">
+        <div class="conference"><svg viewBox="0 0 20 26" aria-hidden="true"><g id="laurel" fill="currentColor"><path d="M18.4 24C9.9 21.5 5.7 15.3 6.2 7.8c-1.1 7.1 2.4 14.3 11.7 17.4Z"/><path d="M7 8C6.5 5.1 8.1 2.7 11 1c-.2 3.4-1.3 5.2-4 7ZM5.7 11C2.8 9.9 2 7.3 2 4.6c2.6 1.9 3.5 4 3.7 6.4ZM6.6 16C3 15.5 1.8 13.3.8 10.6 4 11.5 5.5 13.4 6.6 16ZM9.7 20.8C6.3 21 3.8 19.2 2.6 16.7c3.6.3 5.9 1.9 7.1 4.1ZM15.3 24.2C11.8 26 9.4 24.8 7 22.9c3.4-.9 6.2-.6 8.3 1.3ZM7 11.8c-.2-2.5 1.4-4 4-5-.4 2.2-1.7 4.1-4 5ZM8.5 16c-1.3-2.1.1-4.3 2.1-6 .1 2.8-.7 4.5-2.1 6ZM11.3 19.6c-2-1.4-1.6-3.9-.2-6.5 1 2.5 1.3 4.6.2 6.5ZM15.2 22.3c-2.4-.5-3.4-3.4-3-6 1.9 1.6 3.1 3.7 3 6Z"/></g></svg>ICLR 2027<svg viewBox="0 0 20 26" aria-hidden="true"><use href="#laurel" transform="translate(20 0) scale(-1 1)"/></svg></div>
+        <h1 id="title"><span class="headline">Cyber<span>Clear</span></span><span class="paper-name">A Benchmark for LLM Agent Systems<br class="title-break"> on APT Attack Chain Provenance</span></h1>
+        <div class="authors" aria-label="Authors">
           <span>Qi Chen<sup>1,*</sup></span>
-          <span>Fushuo Huo<sup>1,†</sup></span>
+          <a href="mailto:fushuohuo@seu.edu.cn">Fushuo Huo<sup>1,†</sup></a>
           <span>Hangli Shen<sup>1,*</sup></span>
           <span>Jingcai Guo<sup>2</sup></span>
           <span>Shuhao Li<sup>3</sup></span>
           <span>Guang Cheng<sup>1</sup></span>
         </div>
-        <div class="publication-affiliations">
+        <div class="affiliations">
           <span><sup>1</sup>School of Cyber Science and Engineering, Southeast University</span>
           <span><sup>2</sup>The Hong Kong Polytechnic University</span>
           <span><sup>3</sup>Zhongguancun Laboratory</span>
         </div>
-        <div class="publication-author-notes">
-          <span><sup>*</sup> Equal contribution</span>
-          <a href="mailto:fushuohuo@seu.edu.cn" title="fushuohuo@seu.edu.cn"><sup>†</sup> Corresponding author <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-mail"></use></svg></a>
-        </div>
-        <div class="publication-links">
-          <a class="btn primary" href="static/pdfs/paper.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg>Paper</a>
-          <a class="btn" href="https://arxiv.org/abs/2609.32424" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-arxiv"></use></svg>arXiv</a>
-          <a class="btn" href="https://huggingface.co/datasets/CyberClear/CyberClear" target="_blank" rel="noopener"><img src="static/images/huggingface.svg" width="23" height="23" alt="">Dataset</a>
-          <a class="btn" href="#BibTeX"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-quote"></use></svg>BibTeX</a>
-        </div>
-        <figure class="teaser">
-          <img src="static/images/provenance.svg" width="1100" height="185" fetchpriority="high"
-            alt="An LLM agent turns defender logs into a graph of the processes and files involved in an attack.">
-          <figcaption>
-            <span>Defender logs</span>
-            <span>LLM agent system</span>
-            <span>Provenance graph</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section prose" id="abstract" aria-labelledby="abstract-title">
-      <div class="reading">
-        <h2 id="abstract-title">Abstract</h2>
-        <p>Large language model (LLM) agents have demonstrated promising capabilities in cybersecurity
-          tasks, yet their ability to reconstruct complete Advanced Persistent Threat (APT) attack
-          campaigns from complex security logs remains largely unexplored. Existing cybersecurity
-          benchmarks for agents mainly focus on vulnerability discovery, exploitation, and security
-          analysis tasks, leaving the evaluation of attack chain provenance under realistic security
-          logs insufficiently studied. To address this gap, we introduce CyberClear, a benchmark for
-          evaluating LLM agents and advanced agent systems on APT attack chain provenance from
-          long-context security logs. CyberClear covers both single-step attacks and multi-stage attack
-          chains, requiring agents to identify attack evidence, infer attack progression, and generate
-          provenance graphs containing entities, causal relationships, MITRE ATT&amp;CK techniques, and
-          forensic evidence.</p>
-        <p>To enable comprehensive evaluation, we develop an evaluation method tailored to APT attack
-          chain provenance. Unlike conventional text similarity metrics that focus on surface-level
-          matching, our evaluation examines whether reconstructed graphs preserve the semantics of
-          attack chains across single-step behavior correctness, multi-step behavior identification,
-          temporal and causal consistency, entity and relationship fidelity, and overall attack
-          narrative consistency.</p>
-        <p>Advanced multi-agent systems powered by state-of-the-art LLMs still struggle on CyberClear,
-          motivating us to propose CyberProvenance, an agent cyber harness designed for multi-agents
-          that augments LLM agents with evidence accumulation, execution-based validation, and
-          feedback-guided refinement mechanisms for reliable attack-chain provenance. Extensive
-          evaluations on CyberClear demonstrate the effectiveness of CyberProvenance in improving
-          evidence reasoning, execution-grounded validation, and complete APT attack chain
-          reconstruction.</p>
-      </div>
-    </section>
-
-    <section id="benchmark" class="section tint" data-section="benchmark" aria-labelledby="benchmark-title">
-      <div class="container">
-        <h2 id="benchmark-title">The CyberClear Benchmark</h2>
-        <p class="lead">Each case pairs defender logs with an expert-reviewed attack graph. The agent must
-          identify the entities involved and reconstruct the order and causes of events without prior attack clues.</p>
-        <dl class="stats">
-          <div><dt>Benchmark instances</dt><dd>450</dd></div>
-          <div><dt>Attack behaviors</dt><dd>89</dd></div>
-          <div><dt>Single-step cases</dt><dd>318</dd></div>
-          <div><dt>Multi-step cases</dt><dd>132</dd></div>
-        </dl>
-        <div class="gallery" data-gallery>
-        <div class="switcher" role="group" aria-label="Benchmark illustrations">
-          <button type="button" aria-pressed="true" aria-controls="figure-2">Construction</button>
-          <button type="button" aria-pressed="false" aria-controls="figure-3">Attack behaviors</button>
-          <button type="button" aria-pressed="false" aria-controls="figure-1">Task overview</button>
-        </div>
-        <div id="figure-2" class="panel">
-          <figure class="paper-figure" data-num="2">
-            <button type="button" class="zoom" aria-label="Enlarge the figure. The four stages of benchmark construction">
-              <img src="static/images/figures/figure-02-construction.png" alt="The four stages of benchmark construction" width="2300" height="848" loading="lazy" decoding="async">
-              <span class="zoom-corner"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
-            </button>
-            <figcaption>
-              <span>The team extracts evidence, generates a reference graph, checks it automatically and asks experts to review it.</span>
-              <a href="static/pdfs/figures/figure-02-construction.pdf" target="_blank" rel="noopener" aria-label="Open The four stages of benchmark construction as PDF"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> PDF</a>
-            </figcaption>
-          </figure>
-        </div>
-          <div id="figure-3" class="panel" hidden>
-          <figure class="paper-figure" data-num="3">
-            <button type="button" class="zoom" aria-label="Enlarge the figure. Distribution of attack behaviors across the dataset">
-              <img src="static/images/figures/figure-03-attack-behaviors.png" alt="Distribution of attack behaviors across the dataset" width="2300" height="1459" loading="lazy" decoding="async">
-              <span class="zoom-corner"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
-            </button>
-            <figcaption>
-              <span>Discovery accounts for 24.00% of cases and reconnaissance for 15.56%. Composite attacks account for 6.44%.</span>
-              <a href="static/pdfs/figures/figure-03-attack-behaviors.pdf" target="_blank" rel="noopener" aria-label="Open Distribution of attack behaviors across the dataset as PDF"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> PDF</a>
-            </figcaption>
-          </figure>
-        </div>
-          <div id="figure-1" class="panel" hidden>
-          <figure class="paper-figure" data-num="1">
-            <button type="button" class="zoom" aria-label="Enlarge the figure. CyberClear task overview">
-              <img src="static/images/figures/figure-01-overview.png" alt="CyberClear task overview" width="2300" height="537" loading="lazy" decoding="async">
-              <span class="zoom-corner"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
-            </button>
-            <figcaption>
-              <span>The agent sees defender logs without prior attack clues. It must infer what happened and connect each step to evidence.</span>
-              <a href="static/pdfs/figures/figure-01-overview.pdf" target="_blank" rel="noopener" aria-label="Open CyberClear task overview as PDF"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> PDF</a>
-            </figcaption>
-          </figure>
+        <p class="credits"><span><sup>*</sup>Equal contribution</span><a href="mailto:fushuohuo@seu.edu.cn"><sup>†</sup>Corresponding author</a></p>
+        <div class="hero-actions">
+          <a class="button primary" title="Main paper, pages 1–10, with a redrawn case diagram" href="paper/CyberClear.pdf" target="_blank" rel="noopener" aria-label="Read the main paper, PDF, pages 1 to 10"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper</a>
+          <a class="button outline" href="https://arxiv.org/abs/2609.32424" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#arxiv"/></svg>arXiv</a>
+          <a class="button outline" href="https://huggingface.co/datasets/CyberClear/CyberClear" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#library"/></svg>Dataset</a>
+          <a class="button outline" href="#citation"><svg class="icon" aria-hidden="true"><use href="#brace"/></svg>BibTeX</a>
         </div>
       </div>
-        <div class="dataset-line" id="dataset-resource">
-          <p>The benchmark includes 318 easy, 122 medium and 10 hard cases. Hard cases span 79 to 92 log files each.</p>
-          <a class="btn" href="https://huggingface.co/datasets/CyberClear/CyberClear" target="_blank" rel="noopener"><img src="static/images/huggingface.svg" width="23" height="23" alt="">Dataset</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="method" class="section" data-section="method" aria-labelledby="method-title">
-      <div class="container">
-        <p class="eyebrow">Method</p>
-        <h2 id="method-title">CyberProvenance</h2>
-        <p class="lead">Three agents work together to reconstruct an attack, test the proposed steps in an isolated
-          environment and revise the graph when the evidence conflicts with it.</p>
-        <figure class="paper-figure" data-num="4">
-            <button type="button" class="zoom" aria-label="Enlarge the figure. The log analysis, attack validation and checking workflow in CyberProvenance">
-              <img src="static/images/figures/figure-04-cyberprovenance.png" alt="The log analysis, attack validation and checking workflow in CyberProvenance" width="2300" height="598" loading="lazy" decoding="async">
-              <span class="zoom-corner"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
-            </button>
-            <figcaption>
-              <span>The agents share evidence and execution feedback. The Check Agent preserves supported steps when it requests a revision.</span>
-              <a href="static/pdfs/figures/figure-04-cyberprovenance.pdf" target="_blank" rel="noopener" aria-label="Open The log analysis, attack validation and checking workflow in CyberProvenance as PDF"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> PDF</a>
-            </figcaption>
-          </figure>
-        <div class="roles">
-          <article>
-            <h3><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-scan"></use></svg> Log Analysis Agent</h3>
-            <p>Reads the logs in chunks, stores findings in Evidence Memory and drafts a graph linking events to the supporting records.</p>
-          </article>
-          <article>
-            <h3><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-terminal"></use></svg> Attack Validation Agent</h3>
-            <p>Checks whether the proposed steps can be reproduced in isolation and records the resulting traces for comparison.</p>
-          </article>
-          <article>
-            <h3><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-verify"></use></svg> Check Agent</h3>
-            <p>Compares the graph with the traces and original logs. It flags unsupported steps for revision and keeps the validated parts.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section tint" id="results" data-section="results" aria-labelledby="results-title">
-      <div class="wide">
-        <h2 id="results-title">Experimental Results</h2>
-        <p class="lead">A graph can compile and still misrepresent an attack. The main study evaluates 11 agent
-          configurations on both DOT code quality and the meaning of the reconstructed graph.</p>
-        <div class="table-controls">
-          <div class="mobile-filters">
-            <label>Backbone<span class="select-wrap"><select id="mobile-backbone"></select></span></label>
-            <label>Metric<span class="select-wrap"><select id="mobile-metric"></select></span></label>
-          </div>
-          <div class="switcher" role="group" aria-label="Choose a backbone" id="backbones">
-            <button type="button" aria-pressed="false">DeepSeek-V4-Flash</button>
-            <button type="button" aria-pressed="false">Qwen3.8-Max</button>
-            <button type="button" aria-pressed="true">GPT-5.6-Terra</button>
-          </div>
-          <div class="exports">
-            <a href="static/pdfs/figures/table-03-main-results.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> Table 3</a>
-            <a href="static/data/results.csv" download="CyberClear-Table-3.csv"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-download"></use></svg> All results (CSV)</a>
-          </div>
-        </div>
-        <div class="results-table">
-          <div class="table-scroller" tabindex="0" role="region" aria-label="Scrollable main results">
-            <table>
-              <caption class="sr" id="table-caption">CyberClear main results</caption>
-              <thead>
-                <tr>
-                  <th rowspan="2" scope="col" class="framework">Framework</th>
-                  <th colspan="4" scope="colgroup">Code-level metrics</th>
-                  <th colspan="5" scope="colgroup">Semantic metrics</th>
-                </tr>
-                <tr id="metric-headings"></tr>
-              </thead>
-              <tbody id="score-rows"></tbody>
-            </table>
-          </div>
-          <noscript><p>See the complete results in the Table 3 PDF or the CSV file above.</p></noscript>
-          <div class="key">
-            <span><i></i>Best score for this backbone</span>
-            <span id="table-status" role="status">Select a metric to sort the results.</span>
-          </div>
-        </div>
-        <details class="metric-guide">
-          <summary>How are the metrics defined? <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-plus"></use></svg></summary>
-          <div class="guide-columns">
-            <div>
-              <h3>Code-level metrics</h3>
-              <p><strong>BLEU</strong> measures token overlap. <strong>ROUGE-L</strong> measures how much of the
-                reference sequence is preserved. <strong>CodeBLEU</strong> also considers syntax and structure.
-                <strong>Pass@1</strong> is the fraction of first attempts that compile successfully.</p>
-            </div>
-            <div>
-              <h3>Semantic metrics</h3>
-              <p><strong>Single</strong> checks individual actions. <strong>Loose</strong> checks multi-step
-                coverage regardless of order. <strong>Strict</strong> checks progression and dependencies.
-                <strong>Detail</strong> covers entities, relations and attributes. <strong>Scenario</strong>
-                evaluates the overall account of the attack.</p>
-            </div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="section" id="analysis" data-section="analysis" aria-labelledby="analysis-title">
-      <div class="container">
-        <h2 id="analysis-title">Performance Analysis</h2>
-        <p class="lead">How do longer logs and additional attack stages affect reconstruction?
-          Compare results by difficulty and stage, or see how the automated scores align with human judgments.</p>
-        <div class="gallery" data-gallery>
-        <div class="switcher" role="group" aria-label="Performance analysis figures">
-          <button type="button" aria-pressed="true" aria-controls="figure-5">Difficulty</button>
-          <button type="button" aria-pressed="false" aria-controls="figure-6">Attack stages</button>
-          <button type="button" aria-pressed="false" aria-controls="figure-8">Human agreement</button>
-          <button type="button" aria-pressed="false" aria-controls="figure-9">Code by difficulty</button>
-          <button type="button" aria-pressed="false" aria-controls="figure-10">Code by stage</button>
-        </div>
-        <div id="figure-5" class="panel">
-          <figure class="paper-figure" data-num="5">
-            <button type="button" class="zoom" aria-label="Enlarge the figure. Semantic scores by difficulty and backbone">
-              <img src="static/images/figures/figure-05-difficulty.png" alt="Semantic scores by difficulty and backbone" width="2300" height="706" loading="lazy" decoding="async">
-              <span class="zoom-corner"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
-            </button>
-            <figcaption>
-              <span>Semantic scores decrease as cases grow more complex. The hard subset uses a much smaller radial scale than the other two subsets.</span>
-              <a href="static/pdfs/figures/figure-05-difficulty.pdf" target="_blank" rel="noopener" aria-label="Open Semantic scores by difficulty and backbone as PDF"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> PDF</a>
-            </figcaption>
-          </figure>
-        </div>
-          <div id="figure-6" class="panel" hidden>
-          <figure class="paper-figure" data-num="6">
-            <button type="button" class="zoom" aria-label="Enlarge the figure. Single-stage and multi-stage semantic scores">
-              <img src="static/images/figures/figure-06-attack-stages.png" alt="Single-stage and multi-stage semantic scores" width="2300" height="2000" loading="lazy" decoding="async">
-              <span class="zoom-corner"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
-            </button>
-            <figcaption>
-              <span>Most frameworks score lower on multi-stage attacks. CyberProvenance has the highest multi-stage score for all three backbones.</span>
-              <a href="static/pdfs/figures/figure-06-attack-stages.pdf" target="_blank" rel="noopener" aria-label="Open Single-stage and multi-stage semantic scores as PDF"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> PDF</a>
-            </figcaption>
-          </figure>
-        </div>
-          <div id="figure-8" class="panel" hidden>
-          <figure class="paper-figure" data-num="8">
-            <button type="button" class="zoom" aria-label="Enlarge the figure. Agreement between the automated judge and two human reviewers">
-              <img src="static/images/figures/figure-08-human-consistency.png" alt="Agreement between the automated judge and two human reviewers" width="2300" height="1211" loading="lazy" decoding="async">
-              <span class="zoom-corner"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
-            </button>
-            <figcaption>
-              <span>Two experts reviewed outputs from all 11 configurations using GPT-5.6-Terra. Each panel compares human judgments with the GLM-5.2 judge on one dimension.</span>
-              <a href="static/pdfs/figures/figure-08-human-consistency.pdf" target="_blank" rel="noopener" aria-label="Open Agreement between the automated judge and two human reviewers as PDF"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> PDF</a>
-            </figcaption>
-          </figure>
-        </div>
-          <div id="figure-9" class="panel" hidden>
-          <figure class="paper-figure" data-num="9">
-            <button type="button" class="zoom" aria-label="Enlarge the figure. Code similarity for easy, medium and hard instances">
-              <img src="static/images/figures/figure-09-code-difficulty.png" alt="Code similarity for easy, medium and hard instances" width="2300" height="1822" loading="lazy" decoding="async">
-              <span class="zoom-corner"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
-            </button>
-            <figcaption>
-              <span>BLEU, ROUGE-L and CodeBLEU measure how closely the generated DOT matches the reference at each difficulty level.</span>
-              <a href="static/pdfs/figures/figure-09-code-difficulty.pdf" target="_blank" rel="noopener" aria-label="Open Code similarity for easy, medium and hard instances as PDF"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> PDF</a>
-            </figcaption>
-          </figure>
-        </div>
-          <div id="figure-10" class="panel" hidden>
-          <figure class="paper-figure" data-num="10">
-            <button type="button" class="zoom" aria-label="Enlarge the figure. Code similarity by attack stage">
-              <img src="static/images/figures/figure-10-code-stages.png" alt="Code similarity by attack stage" width="2300" height="865" loading="lazy" decoding="async">
-              <span class="zoom-corner"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
-            </button>
-            <figcaption>
-              <span>Each heatmap compares code similarity between single-stage and multi-stage cases for one backbone.</span>
-              <a href="static/pdfs/figures/figure-10-code-stages.pdf" target="_blank" rel="noopener" aria-label="Open Code similarity by attack stage as PDF"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> PDF</a>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-      </div>
-    </section>
-
-    <section id="case-study" class="section tint" aria-labelledby="case-title">
-      <div class="container">
-        <p class="eyebrow">Case study</p>
-        <h2 id="case-title">Which process launched the command?</h2>
-        <p class="lead">The commands appear close together in time, but the log records show that
-          <code>bash</code> launched <code>stty</code> and <code>chmod</code> independently.
-          Only <code>chmod</code> changed the permissions on <code>linpeas.sh</code>.</p>
-        <figure class="paper-figure" data-num="7">
-            <button type="button" class="zoom" aria-label="Enlarge the figure. Audit evidence, the reference graph and both system outputs">
-              <img src="static/images/figures/figure-07-case-study.png" alt="Audit evidence, the reference graph and both system outputs" width="2300" height="811" loading="lazy" decoding="async">
-              <span class="zoom-corner"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-expand"></use></svg></span>
-            </button>
-            <figcaption>
-              <span>The audit log identifies bash as the parent of both commands. CyberProvenance recovers the branch that AgentVerse misses.</span>
-              <a href="static/pdfs/figures/figure-07-case-study.pdf" target="_blank" rel="noopener" aria-label="Open Audit evidence, the reference graph and both system outputs as PDF"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg> PDF</a>
-            </figcaption>
-          </figure>
-      </div>
-    </section>
-
-    <section id="paper" class="section" aria-labelledby="paper-heading">
-      <div class="container manuscript">
-        <a class="cover" href="static/pdfs/paper.pdf" target="_blank" rel="noopener" aria-label="Open the full paper">
-          <img src="static/images/cover.png" width="657" height="850" alt="First page of the CyberClear conference paper" loading="lazy">
-        </a>
-        <div class="manuscript-copy">
-          <p class="eyebrow">ICLR 2027 &nbsp; · &nbsp; 43 pages</p>
-          <h2 id="paper-heading">Read the paper</h2>
-          <p>CyberClear: A Benchmark for LLM Agent Systems on APT Attack Chain Provenance</p>
-          <div class="paper-actions">
-            <a class="btn primary" href="static/pdfs/paper.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg>Open PDF</a>
-            <a class="btn" href="static/pdfs/paper.pdf" download="CyberClear-ICLR-2027.pdf"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-download"></use></svg>Download</a>
-          </div>
-          <p class="paper-deep-links"><a href="static/pdfs/paper.pdf#page=10" target="_blank" rel="noopener">Run variability and ablations</a>
-            <a href="static/pdfs/paper.pdf#page=20" target="_blank" rel="noopener">Human evaluation</a>
-            <a href="static/pdfs/paper.pdf#page=36" target="_blank" rel="noopener">More cases</a>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="BibTeX" class="section tint" data-section="BibTeX" aria-labelledby="cite-title">
-      <div class="container">
-        <div class="bibtex-header">
-          <h2 id="cite-title">BibTeX</h2>
-          <div class="exports">
-            <a href="static/pdfs/cyberclear.bib" download><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-download"></use></svg>Download .bib</a>
-            <button type="button" class="btn copy-bibtex-btn" id="copy-bibtex"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-copy"></use></svg><span>Copy</span></button>
-          </div>
-        </div>
-        <pre id="bibtex-code" tabindex="0"><code>@inproceedings{chen2027cyberclear,
-  title     = {{CyberClear}: A Benchmark for {LLM} Agent Systems on {APT} Attack Chain Provenance},
-  author    = {Chen, Qi and Huo, Fushuo and Shen, Hangli and Guo, Jingcai and Li, Shuhao and Cheng, Guang},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2027},
-  url       = {https://cyberclear-bench.github.io/cyberclear/}
-}</code></pre>
-        <p class="sr" role="status" id="copy-status"></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="foot-top">
-        <a class="brand" href="#overview"><img src="static/images/cyberclear.svg" width="28" height="30" alt="">CyberClear</a>
-        <div id="resources">
-          <a href="static/pdfs/paper.pdf" target="_blank" rel="noopener">Paper</a>
-          <a href="https://huggingface.co/datasets/CyberClear/CyberClear" target="_blank" rel="noopener">Dataset</a>
-          <a href="https://github.com/CyberClear-Bench/cyberclear" target="_blank" rel="noopener" id="code-resource">Website source</a>
-          <a href="mailto:fushuohuo@seu.edu.cn">Contact</a>
-        </div>
-      </div>
-      <p>Adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>
-        and <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>.
-        Website design licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      <a class="trace" href="#case-study" aria-label="Explore the case study of the process tree rooted at python3">
+        <img src="assets/trace.svg" width="680" height="580" alt="" fetchpriority="high">
+        <svg viewBox="0 0 680 580" aria-hidden="true" class="edges" fill="none">
+          <defs>
+            <g id="pin">
+              <circle r="25" fill="#3ae3ff" fill-opacity=".13"/>
+              <circle r="16" stroke="#90f8f9" stroke-opacity=".55"/>
+              <circle r="10" fill="#06283d" stroke="#66f8e1" stroke-width="2"/>
+              <circle r="5" fill="#dcffff"/>
+            </g>
+            <g id="edgePaths"><path d="M198 188 310 282 453 171M310 282 382 369 499 410"/></g>
+            <g id="arrow"><path d="M-5 -5 3 0-5 5" fill="none" stroke="#d4ffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g id="processIcon" stroke="#75f7da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m0 -5 5 5-5 5m8 0h6"/></g>
+          </defs>
+          <use href="#edgePaths" stroke="#001b30" stroke-opacity=".8" stroke-width="6"/>
+          <use href="#edgePaths" stroke="#bafafa" stroke-width="1.8"/>
+          <g class="electric"><use href="#edgePaths" stroke="white" stroke-width="3" stroke-dasharray="9 230"/></g>
+          <use href="#arrow" transform="translate(260 240) rotate(40)"/>
+          <use href="#arrow" transform="translate(386 223) rotate(-38)"/>
+          <use href="#arrow" transform="translate(349 329) rotate(50)"/>
+          <use href="#arrow" transform="translate(445 391) rotate(19)"/>
+          <g stroke="#91dfff" stroke-width="1.2" stroke-opacity=".9">
+            <path d="M198 188 159 149H116M310 282 257 332H159M453 171 499 125H561M382 369 336 433H271M499 410 530 368H572"/>
+          </g>
+          <g class="pins">
+            <use href="#pin" x="198" y="188"/><use href="#pin" x="310" y="282"/>
+            <use href="#pin" x="453" y="171"/><use href="#pin" x="382" y="369"/>
+            <use href="#pin" x="499" y="410"/>
+          </g>
+          <g fill="#081b30" stroke="#5286a4" stroke-width="1.1">
+            <rect x="34" y="129" width="127" height="40" rx="7"/>
+            <rect x="63" y="312" width="104" height="40" rx="7"/>
+            <rect x="493" y="105" width="101" height="40" rx="7"/>
+            <rect x="177" y="413" width="114" height="40" rx="7"/>
+            <rect x="509" y="348" width="154" height="40" rx="7"/>
+          </g>
+          <use href="#processIcon" x="50" y="149"/><use href="#processIcon" x="79" y="332"/>
+          <use href="#processIcon" x="509" y="125"/><use href="#processIcon" x="193" y="433"/>
+          <use href="#file" x="521" y="357" width="21" height="21" stroke="#75f7da" stroke-width="2" stroke-linejoin="round"/>
+          <g fill="#e7f7ff" font-size="18" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace">
+            <text x="75" y="155">python3</text><text x="105" y="338">bash</text><text x="535" y="131">stty</text>
+            <text x="220" y="439">chmod</text><text x="548" y="374">linpeas.sh</text>
+          </g>
+        </svg>
+      </a>
     </div>
-  </footer>
-  <dialog id="lightbox" aria-labelledby="viewer-title">
-    <div class="viewer-bar">
-      <h2 id="viewer-title">Figure</h2>
+  </section>
+  <div class="factbar">
+    <dl class="wrap facts">
+      <div><dt><svg class="icon" aria-hidden="true"><use href="#library"/></svg>Benchmark cases</dt><dd>450</dd></div>
+      <div><dt><svg class="icon" aria-hidden="true"><use href="#graph"/></svg>Attack behaviors</dt><dd>89</dd></div>
+      <div><dt><svg class="icon" aria-hidden="true"><use href="#layers"/></svg>Multi-step cases</dt><dd>132</dd></div>
+      <div><dt><svg class="icon" aria-hidden="true"><use href="#chip"/></svg>Agent frameworks</dt><dd>11</dd></div>
+    </dl>
+  </div>
+  <section class="section wrap benchmark" id="benchmark" aria-labelledby="benchmark-title">
+    <div class="split">
       <div>
-        <button type="button" class="icon-btn" id="zoom-toggle" aria-label="Zoom in" aria-pressed="false"><svg aria-hidden="true" class="icon enlarge" viewBox="0 0 24 24"><use href="#i-zoomIn"></use></svg><svg aria-hidden="true" class="icon shrink" viewBox="0 0 24 24"><use href="#i-zoomOut"></use></svg></button>
-        <a class="icon-btn" id="full-figure" aria-label="Open original PDF" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-paper"></use></svg></a>
-        <button type="button" class="icon-btn" id="close-lightbox" aria-label="Close image" autofocus><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-close"></use></svg></button>
+        <p class="eyebrow">Benchmark</p>
+        <h2 id="benchmark-title">From logs to attack chains</h2>
+        <p class="lead">Can an agent reconstruct an entire attack from defender logs alone?</p>
+        <p>CyberClear gives agents no advance clues about the attack. Each agent must connect processes, accounts, files and network events in a directed graph. Every step needs supporting evidence and a mapping to MITRE ATT&amp;CK.</p>
+        <p>Each case pairs the logs with an expert-reviewed reference graph. The benchmark draws on PROVCON and CAM-LDS and spans single actions and multi-stage campaigns.</p>
+        <div class="inline">
+          <button type="button" class="button white" data-open="abstract"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Abstract</button>
+          <button type="button" class="button white" data-open="catalog"><svg class="icon" aria-hidden="true"><use href="#search"/></svg>Browse behaviors</button>
+        </div>
+      </div>
+      <div class="dataset-panel">
+        <div class="switch" role="group" aria-label="Dataset views" id="datasetView">
+          <button type="button" aria-pressed="true" data-view="mix">Case mix</button>
+          <button type="button" aria-pressed="false" data-view="build">Construction</button>
+          <button type="button" aria-pressed="false" data-view="categories">Behaviors</button>
+        </div>
+        <div data-panel="mix">
+          <div class="volume"><strong>450</strong> cases across three difficulty levels</div>
+          <div class="mix-chart" role="img" aria-label="318 easy, 122 medium and 10 hard cases"><i></i><i></i><i></i></div>
+          <table class="splits">
+            <thead><tr><th>Difficulty</th><th>Cases</th><th>Log files</th><th>Avg. chars</th></tr></thead>
+            <tbody>
+              <tr><th><i></i>Easy</th><td>318</td><td>1–12</td><td>1.70M</td></tr>
+              <tr><th><i></i>Medium</th><td>122</td><td>1–24</td><td>1.56M</td></tr>
+              <tr><th><i></i>Hard</th><td>10</td><td>79–92</td><td>32.5M</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Each easy case contains one step. All medium and hard cases involve multiple steps.</p>
+        </div>
+        <div data-panel="build" hidden>
+          <button class="figure" type="button" data-figure="construction" aria-label="Enlarge the benchmark construction diagram"><img loading="lazy" src="assets/figures/construction.png" alt="Evidence extraction, graph generation, automatic verification and expert review."><svg class="icon" aria-hidden="true"><use href="#enlarge"/></svg></button>
+          <p class="note">The team used attacker records to build and verify reference graphs. Agents see only the defender logs.</p>
+        </div>
+        <div data-panel="categories" hidden>
+          <button class="figure" type="button" data-figure="distribution" aria-label="Enlarge the behavior distribution chart"><img loading="lazy" src="assets/figures/distribution.png" alt="Discovery represents 24% of cases, followed by reconnaissance at 15.56%."><svg class="icon" aria-hidden="true"><use href="#enlarge"/></svg></button>
+          <p class="note">Discovery and reconnaissance together account for 39.56% of cases.</p>
+        </div>
       </div>
     </div>
-    <div class="viewer-content" tabindex="0"><img alt=""></div>
-  </dialog>
+  </section>
+  <section class="section method" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Method</p><h2 id="method-title">CyberProvenance</h2>
+          <p>Three agents build a graph, test its claims, and revise only the steps that conflict with the evidence.</p>
+        </div>
+        <button class="button white" data-figure="framework" type="button"><svg class="icon" aria-hidden="true"><use href="#enlarge"/></svg>View diagram</button>
+      </div>
+      <div class="roles">
+        <article>
+          <div class="role-icon"><svg class="icon" aria-hidden="true"><use href="#logs"/></svg></div>
+          <h3>Log Analysis Agent</h3>
+          <p>Reads logs in chunks and saves relevant events in evidence memory. It connects those events into a timeline and drafts a Graphviz DOT graph.</p>
+        </article>
+        <article>
+          <div class="role-icon"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg></div>
+          <h3>Attack Validation Agent</h3>
+          <p>Checks whether the proposed steps can be reproduced in an isolated environment. It collects independent traces for each step and its dependencies.</p>
+        </article>
+        <article>
+          <div class="role-icon"><svg class="icon" aria-hidden="true"><use href="#review"/></svg></div>
+          <h3>Check Agent</h3>
+          <p>Compares those traces with the original logs and graph. It retains verified nodes and sends unsupported steps back for revision and another check.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap results" id="results" aria-labelledby="results-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Evaluation</p>
+        <h2 id="results-title">Experimental results</h2>
+        <p>Which agents recover the right causal links? Compare graph semantics and DOT code quality across five language models.</p>
+      </div>
+      <a class="button white" id="tableCsv" href="data/results.csv" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download CSV</a>
+    </div>
+    <div class="study-row">
+      <div role="group" aria-label="Experiment" id="experiment" class="study">
+        <button type="button" data-study="results" aria-pressed="true">Main &amp; additional</button>
+        <button type="button" data-study="ablation" aria-pressed="false">Ablation</button>
+        <button type="button" data-study="tools" aria-pressed="false">Shared tools</button>
+        <button type="button" data-study="variability" aria-pressed="false">Four runs</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label>Backbone<span class="select"><select id="backbone" aria-label="Backbone"></select><svg class="icon" aria-hidden="true"><use href="#select"/></svg></span></label>
+      <div class="switch" role="group" id="metricGroup" aria-label="Metric group">
+        <button type="button" data-metrics="semantic" aria-pressed="true">Semantic</button>
+        <button type="button" data-metrics="code" aria-pressed="false">Code-level</button>
+        <button type="button" data-metrics="all" aria-pressed="false">All metrics</button>
+      </div>
+      <label class="mobile-metric">Metric<span class="select"><select id="metric" aria-label="Metric"></select><svg class="icon" aria-hidden="true"><use href="#select"/></svg></span></label>
+    </div>
+    <div class="board" tabindex="0" role="region" aria-label="Sortable performance table">
+      <table id="scores"><caption class="sr">Performance comparison</caption><thead></thead><tbody></tbody></table>
+    </div>
+    <noscript><p><a href="data/results.csv">View all scores as CSV</a></p></noscript>
+    <div class="legend"><span><i></i>Best in column</span><span id="origin" aria-live="polite"></span><a id="usage" href="data/usage.csv" class="resource" download hidden>Token usage and costs</a><button type="button" class="text-button" data-open="metrics">Metric definitions</button></div>
+    <div class="analysis">
+      <div class="analysis-copy">
+        <p class="eyebrow">Analysis</p>
+        <h3 id="insightTitle">How do extra stages affect accuracy?</h3>
+        <p id="insightText">On GPT-5.6-Terra, CyberProvenance scores 0.87 for single-stage cases and 0.73 for multi-stage cases. It also scores lower on multi-stage cases with the other two main backbones.</p>
+        <a class="resource agreement" href="data/agreement.csv" hidden download>Agreement scores · CSV</a>
+        <div role="group" class="analysis-nav" aria-label="Analysis figures" id="analysisTabs">
+          <button type="button" data-analysis="stage" aria-pressed="true">Attack stages</button>
+          <button type="button" data-analysis="difficulty" aria-pressed="false">Difficulty</button>
+          <button type="button" data-analysis="human-evaluation" aria-pressed="false">Human agreement</button>
+        </div>
+      </div>
+      <button class="figure" type="button" data-figure="stage" id="analysisFigure" aria-label="Enlarge the analysis figure"><img loading="lazy" src="assets/figures/stage.png" alt="Mean semantic scores on single-stage and multi-stage cases."><svg class="icon" aria-hidden="true"><use href="#enlarge"/></svg></button>
+    </div>
+  </section>
+  <section class="case section" id="case-study" aria-labelledby="case-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Case study</p>
+        <h2 id="case-title">Who launched <code>stty</code>?</h2>
+        <p class="lead">Two commands ran close together. Did one start the other?</p>
+        <p>The audit records identify <code>bash</code> as the parent of both <code>stty</code> and <code>chmod</code>. The two processes form separate branches. Only <code>chmod</code> changed the file permissions.</p>
+        <button type="button" class="button outline" data-open="evidence"><svg class="icon" aria-hidden="true"><use href="#logs"/></svg>View audit evidence</button>
+      </div>
+      <div class="case-panel">
+        <div class="switch" id="caseSwitch" role="group" aria-label="Case study graph">
+          <button type="button" data-case="reference" aria-pressed="true">CyberProvenance</button>
+          <button type="button" data-case="baseline" aria-pressed="false">AgentVerse</button>
+        </div>
+        <svg viewBox="0 0 536 220" id="caseGraph" role="img" aria-labelledby="graphTitle">
+          <title id="graphTitle">Python starts bash. Bash starts stty and chmod. Chmod changes linpeas.sh.</title>
+          <defs>
+            <marker id="okTip" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="m1 1 6 3-6 3" stroke="#64edd5" stroke-width="1.5" fill="none"/></marker>
+            <marker id="badTip" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="m1 1 6 3-6 3" stroke="#ff9c8f" stroke-width="1.5" fill="none"/></marker>
+          </defs>
+          <g fill="none" stroke="#64edd5" stroke-width="2" marker-end="url(#okTip)" stroke-linejoin="round">
+            <path d="M110 112H147"/>
+            <g class="ground"><path d="M238 112C263 112 259 48 294 48"/><path d="M238 112C263 112 259 175 294 175"/><path d="M382 175H411"/></g>
+            <g class="wrong" stroke="#ff9c8f" stroke-dasharray="5 4" marker-end="url(#badTip)">
+              <path d="M60 90V63Q60 48 75 48H294"/><path d="M338 69V154"/><path d="M382 48H455Q471 48 471 64V154"/>
+            </g>
+          </g>
+          <g fill="#0c2439" stroke="#6290a8" stroke-width="1.2">
+            <rect x="8" y="91" width="102" height="42" rx="8"/><rect x="148" y="91" width="90" height="42" rx="8"/>
+            <rect x="295" y="27" width="87" height="42" rx="8"/><rect x="295" y="154" width="87" height="42" rx="8"/>
+            <rect x="412" y="154" width="117" height="42" rx="8" fill="#0a3441" stroke="#5cd7cb"/>
+          </g>
+          <g fill="#eaf7fa" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16">
+            <text x="59" y="118">python3</text><text x="193" y="118">bash</text>
+            <text x="339" y="54">stty</text><text x="339" y="181">chmod</text><text x="470" y="181">linpeas.sh</text>
+          </g>
+        </svg>
+        <p class="reading" aria-live="polite">CyberProvenance recovers both branches and links the file change to the correct process.</p>
+      </div>
+    </div>
+  </section>
+  <section id="citation" class="section wrap citation" aria-labelledby="cite-title">
+    <div class="section-head">
+      <div><p class="eyebrow">Citation</p><h2 id="cite-title">Cite CyberClear</h2></div>
+      <div class="inline">
+        <a class="button white" href="paper/CyberClear.bib" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download .bib</a>
+        <button class="button dark" type="button" id="copyCitation"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy BibTeX</span></button>
+      </div>
+    </div>
+    <pre tabindex="0"><code id="bib">@inproceedings{chen2027cyberclear,
+  title = {{CyberClear}: A Benchmark for {LLM} Agent Systems on {APT} Attack Chain Provenance},
+  author = {Chen, Qi and Huo, Fushuo and Shen, Hangli and Guo, Jingcai and Li, Shuhao and Cheng, Guang},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://cyberclear-bench.github.io/cyberclear/}
+}</code></pre>
+    <div role="status" class="copy-state"></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-bar">
+    <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="32" height="32">CyberClear</a>
+    <span>ICLR 2027</span>
+    <a target="_blank" rel="noopener" href="paper/CyberClear.pdf">Main paper</a>
+    <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.32424">arXiv</a>
+    <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/CyberClear/CyberClear">Dataset</a>
+    <a href="mailto:fushuohuo@seu.edu.cn"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Contact</a>
+  </div>
+</footer>
+<dialog id="abstract" aria-labelledby="abstract-title">
+  <div class="dialog-head"><h2 id="abstract-title">Abstract</h2><button type="button" class="dismiss" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="prose">
+    <p>Large language model (LLM) agents have demonstrated promising capabilities in cybersecurity tasks, yet their ability to reconstruct complete Advanced Persistent Threat (APT) attack campaigns from complex security logs remains largely unexplored. Existing cybersecurity benchmarks for agents mainly focus on vulnerability discovery, exploitation, and security analysis tasks, leaving the evaluation of attack chain provenance under realistic security logs insufficiently studied.</p>
+    <p>To address this gap, we introduce CyberClear, a benchmark for evaluating LLM agents and advanced agent systems on APT attack chain provenance from long-context security logs. CyberClear covers both single-step attacks and multi-stage attack chains, requiring agents to identify attack evidence, infer attack progression, and generate provenance graphs containing entities, causal relationships, MITRE ATT&amp;CK techniques, and forensic evidence.</p>
+    <p>To enable comprehensive evaluation, we develop an evaluation method tailored to APT attack chain provenance. Unlike conventional text similarity metrics that focus on surface-level matching, our evaluation examines whether reconstructed graphs preserve the semantics of attack chains across single-step behavior correctness, multi-step behavior identification, temporal and causal consistency, entity and relationship fidelity, and overall attack narrative consistency.</p>
+    <p>Advanced multi-agent systems powered by state-of-the-art LLMs still struggle on CyberClear, motivating us to propose CyberProvenance, an agent cyber harness designed for multi-agents that augments LLM agents with evidence accumulation, execution-based validation, and feedback-guided refinement mechanisms for reliable attack-chain provenance. Extensive evaluations on CyberClear demonstrate the effectiveness of CyberProvenance in improving evidence reasoning, execution-grounded validation, and complete APT attack chain reconstruction.</p>
+    <div class="inline"><a class="button dark" target="_blank" rel="noopener" href="paper/CyberClear.pdf"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Main text · 10 pages</a><a class="button white" target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.32424"><svg class="icon" aria-hidden="true"><use href="#arxiv"/></svg>arXiv</a></div>
+  </div>
+</dialog>
+<dialog id="metrics" aria-labelledby="metric-title">
+  <div class="dialog-head"><h2 id="metric-title">Metric definitions</h2><button type="button" class="dismiss" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="prose">
+    <h3>Semantic scores</h3>
+    <p>GLM-5.2 compares each predicted graph with its reference. Node names used only as identifiers, layout, and styling do not affect the comparison.</p>
+    <dl class="defs">
+      <dt>Single</dt><dd>Agreement on the actor, action, target and meaning of a single-step case.</dd>
+      <dt>Loose</dt><dd>Mean coverage of the reference steps in a multi-step chain, regardless of order.</dd>
+      <dt>Strict</dt><dd>Fraction of consecutive correct steps from the beginning. If all N steps match, the score is 2N / (2N + U), where U counts unsupported actions appended to the chain.</dd>
+      <dt>Detail</dt><dd>Weighted F1 for entities (35%), directed relations (45%) and attributes (20%). Partial matches receive fractional credit.</dd>
+      <dt>Scenario</dt><dd>Agreement on the full sequence of events, including the objective, method and outcome.</dd>
+    </dl>
+    <h3>Code-level scores</h3>
+    <dl class="defs">
+      <dt>BLEU</dt><dd>Overlap of token sequences in the generated and reference DOT code.</dd>
+      <dt>ROUGE-L</dt><dd>Similarity based on the longest common subsequence.</dd>
+      <dt>CodeBLEU</dt><dd>Similarity that also accounts for code syntax and structure.</dd>
+      <dt>Pass@1</dt><dd>Fraction of first attempts that compile into a graph.</dd>
+    </dl>
+  </div>
+</dialog>
+<dialog id="evidence" aria-labelledby="audit-title">
+  <div class="dialog-head"><h2 id="audit-title">Audit evidence</h2><button type="button" class="dismiss" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="prose">
+    <p>These fields from the paper’s case study link the commands to their parent process.</p>
+    <div class="audit">
+      <div><code>python3 · PID 2806</code><span>The process starts a Bash shell.</span></div>
+      <div><code>bash · PID 2807</code><span>The shell is the common parent of both commands.</span></div>
+      <div><code>stty · PID 2814</code><span>The terminal size changes to 38 rows and 116 columns.</span></div>
+      <div><code>chmod · PID 2820</code><span>The permission event names <code>linpeas.sh</code> as its target.</span></div>
+    </div>
+    <p>The order of the last two records alone cannot establish that one command launched the other.</p>
+    <a class="button white" target="_blank" rel="noopener" href="paper/CyberClear.pdf#page=10"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Read the case study</a>
+  </div>
+</dialog>
+<dialog id="catalog" aria-labelledby="catalog-title">
+  <div class="dialog-head"><h2 id="catalog-title">Attack behaviors</h2><button type="button" class="dismiss" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="catalog-controls">
+    <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="query" autocomplete="off" aria-label="Search behaviors and techniques" placeholder="Name or ATT&amp;CK ID" autofocus></label>
+    <label class="select"><select id="kind" aria-label="Behavior type"><option value="all">All behaviors</option><option value="single">Single technique</option><option value="combined">Composite</option></select><svg class="icon" aria-hidden="true"><use href="#select"/></svg></label>
+  </div>
+  <div class="catalog-info"><span id="matchCount" role="status"></span><a href="data/behaviors.csv" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>All behaviors CSV</a></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Matching attack behaviors">
+    <table class="behavior-table"><thead><tr><th>ID</th><th>Behavior</th><th>ATT&amp;CK IDs</th></tr></thead><tbody></tbody></table>
+    <p class="empty" hidden>No matching behaviors. Try another name or technique ID.</p>
+  </div>
+  <div class="catalog-more"><a href="data/coverage.csv" download>Coverage CSV</a><span>1 means at least 80% of graphs for that behavior compiled with GPT-5.6-Terra.</span></div>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="dialog-head"><h2 id="viewer-title">Paper figure</h2><button type="button" class="dismiss" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="image-stage" tabindex="0"><img alt=""></div>
+  <div class="figure-footer">
+    <button type="button" class="button white" id="zoom"><svg class="icon" aria-hidden="true"><use href="#enlarge"/></svg><span>Zoom in</span></button>
+    <a class="button white" id="saveFigure" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>PNG</a>
+  </div>
+</dialog>
 </body>
 </html>

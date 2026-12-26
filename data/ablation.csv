@@ -1,0 +1,5 @@
+Framework,Backbone,BLEU,ROUGE-L,CodeBLEU,Pass@1,Single,Loose,Strict,Detail,Scenario
+CyberProvenance,GPT-5.6-Terra,0.4952,0.6968,0.7016,0.9333,0.8897,0.7438,0.6337,0.6124,0.7263
+Without evidence memory,GPT-5.6-Terra,0.4510,0.6423,0.6554,0.9044,0.8421,0.6845,0.5578,0.5236,0.6502
+Without execution validation,GPT-5.6-Terra,0.4598,0.6492,0.6615,0.8978,0.8470,0.6780,0.5485,0.5200,0.6425
+Without feedback refinement,GPT-5.6-Terra,0.4825,0.6811,0.6889,0.9178,0.8734,0.7169,0.5983,0.5716,0.6885

@@ -1,8 +1,7 @@
-.DS_Store
-Thumbs.db
-node_modules/
-.venv/
 __pycache__/
 *.pyc
-*.log
-.env
+.venv/
+.DS_Store
+dataset.jsonl
+samples.zip
+samples/
