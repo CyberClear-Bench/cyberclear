@@ -1,4 +1,0 @@
-Difficulty,Cases,Single-step,Multi-step,Minimum files,Maximum files,Mean files,Mean characters
-Easy,318,318,0,1,12,3.26,1700000
-Medium,122,0,122,1,24,5.99,1560000
-Hard,10,0,10,79,92,83.2,32500000

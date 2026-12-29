@@ -3,112 +3,102 @@
   <h1>CyberClear</h1>
   <p><strong>A Benchmark for LLM Agent Systems on APT Attack Chain Provenance</strong></p>
   <p>International Conference on Learning Representations · ICLR 2027</p>
-  <p>Qi Chen<sup>1,*</sup> · Fushuo Huo<sup>1,†</sup> · Hangli Shen<sup>1,*</sup> · Jingcai Guo<sup>2</sup> · Shuhao Li<sup>3</sup> · Guang Cheng<sup>1</sup></p>
+  <p>Qi Chen<sup>1</sup> · Fushuo Huo<sup>1,†</sup> · Hangli Shen<sup>1</sup> · Jingcai Guo<sup>2</sup> · Shuhao Li<sup>3</sup> · Guang Cheng<sup>1</sup></p>
   <p><sup>1</sup> School of Cyber Science and Engineering, Southeast University<br>
   <sup>2</sup> The Hong Kong Polytechnic University · <sup>3</sup> Zhongguancun Laboratory</p>
-  <p><sup>*</sup> Equal contribution · <sup>†</sup> Correspondence to <a href="mailto:fushuohuo@seu.edu.cn">Fushuo Huo</a></p>
-  <p><a href="https://cyberclear-bench.github.io/cyberclear/">Project page</a> · <a href="paper/CyberClear.pdf">Main paper</a> · <a href="https://arxiv.org/abs/2609.32424">arXiv</a> · <a href="https://huggingface.co/datasets/CyberClear/CyberClear">Dataset</a> · <a href="data/results.csv">Results</a> · <a href="paper/CyberClear.bib">BibTeX</a></p>
+  <p><sup>†</sup> Correspondence to <a href="mailto:fushuohuo@seu.edu.cn"> Fushuo Huo</a></p>
+  <p><a href="https://cyberclear-bench.github.io/cyberclear/">Project page</a> · <a href="https://arxiv.org/abs/2609.32424">Paper on arXiv</a> · <a href="https://huggingface.co/datasets/CyberClear/CyberClear">Dataset on Hugging Face</a> · <a href="#dataset-access">Quick start</a></p>
 </div>
 
-CyberClear measures how well language model agents can reconstruct an attack from defender logs. A successful reconstruction connects events to their evidence, preserves the order of actions and identifies causal links among processes, accounts, files and network resources.
+Can a language model agent reconstruct an advanced persistent threat (APT) from defender logs alone? CyberClear evaluates whether an agent can identify each action, recover its place in the sequence and link it to supporting evidence. Each case pairs the logs with an expert-reviewed graph of processes, accounts, files and network events.
 
-| Difficulty | Cases | Steps | Log files per case | Mean characters |
-| --- | ---: | --- | ---: | ---: |
-| Easy | 318 | Single | 1–12 | 1.70M |
-| Medium | 122 | Multiple | 1–24 | 1.56M |
-| Hard | 10 | Multiple | 79–92 | 32.5M |
+## Benchmark
 
-The benchmark covers 89 distinct technique sets across 450 cases. The paper introduces CyberProvenance, which combines evidence collection, validation in an isolated environment and targeted revision.
+CyberClear contains **450 cases** and **2,600 input logs**. Its 89 distinct sets of MITRE ATT&CK techniques include 46 single-technique behaviors and 43 combinations. A case can involve several techniques in a single step.
 
-![CyberProvenance workflow](assets/figures/framework.png)
+| Difficulty | Cases | Steps per case | Logs per case | Mean input length |
+| --- | ---: | ---: | ---: | ---: |
+| Easy | 318 | 1 | 1–12 | 1.70M characters |
+| Medium | 122 | 2–8 | 1–24 | 1.56M characters |
+| Hard | 10 | 4–9 | 79–92 | 32.5M characters |
 
-Repository
-----------
+The paper introduces **CyberProvenance**, a system of three agents. The Log Analysis Agent assembles a graph from the evidence. The Attack Validation Agent checks proposed dependencies against execution traces from an isolated environment. The Check Agent preserves verified steps and returns unsupported ones for revision.
 
-This repository contains the static website, published tables, case diagrams, and a standalone Python toolkit for dataset access and score aggregation. The toolkit works with existing assessments. It does not run the agents, execute attack steps, or assign semantic judgments. The full log archive is hosted separately on [Hugging Face](https://huggingface.co/datasets/CyberClear/CyberClear).
+![CyberProvenance workflow from defender logs through evidence collection, validation and revision](assets/figures/framework.png)
 
-The [local reading edition](paper/CyberClear.pdf) contains pages 1–10, with a redrawn version of the process graphs in Figure 7. The [arXiv record](https://arxiv.org/abs/2609.32424) links to the full paper.
+## Repository
 
-Website
--------
+| Path | Purpose |
+| --- | --- |
+| [docs/index.html](docs/index.html) | Open the project website and explore the results offline. |
+| [scripts/download_dataset.py](scripts/download_dataset.py) | Download the public benchmark and verify its checksums. |
+| [scripts/inspect_dataset.py](scripts/inspect_dataset.py) | Summarize the cases and check the files in a local archive. |
 
-Open [index.html](index.html) directly in a browser. The site includes all styles, fonts, figures, result tables and citation data. Only external resources require a network connection.
+## Dataset access
 
-For local HTTP access, run the following command from the repository root and visit [localhost](http://127.0.0.1:8000/).
+Use Python 3.10 or later. Both scripts use only the standard library. Run the commands from the repository root.
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
-```
-
-For GitHub Pages, publish the repository root from your chosen branch. Relative paths support project subdirectories. A static host needs only `index.html`, `assets/`, `data/` and `paper/`. Keep local dataset files outside the public directory.
-
-The behavior catalog accepts an ID, name or ATT&CK technique. In the results table, select a backbone and a metric group. Select a column repeatedly to cycle through both sort directions and the printed order. Highlighted values include ties within the current view. On narrow screens, the metric selector displays one score at a time.
-
-Reported results
-----------------
-
-The tables preserve the values printed in the paper. Every row of [results.csv](data/results.csv) identifies an agent framework and its backbone. The three main backbones account for 33 rows and the two additional backbones account for 22.
-
-| File | Content | Paper |
-| --- | --- | --- |
-| [splits.csv](data/splits.csv) | Difficulty and log volume | Table 2 |
-| [results.csv](data/results.csv) | 55 framework and backbone pairs, nine scores each | Tables 3 and 6 |
-| [variability.csv](data/variability.csv) | Four-run means and standard deviations | Table 4 |
-| [ablation.csv](data/ablation.csv) | Component ablations on GPT-5.6-Terra | Table 5 |
-| [tools.csv](data/tools.csv) | Methods with shared validation tools | Table 7 |
-| [agreement.csv](data/agreement.csv) | Human and automated score correlations, inter-rater agreement | Figure 8 and Table 8 |
-| [usage.csv](data/usage.csv) | Token counts in millions and reported inference costs | Table 9 |
-| [behaviors.csv](data/behaviors.csv) | 46 single-technique and 43 composite behaviors | Table 10 |
-| [coverage.csv](data/coverage.csv) | Coverage by behavior and framework on GPT-5.6-Terra | Table 11 |
-
-A coverage value of 1 indicates that at least 80% of the corresponding graphs compiled. A value of 0 indicates a lower compilation rate. The [reference](examples/reference.dot) and [AgentVerse](examples/agentverse.dot) examples isolate the process and file relations in the case study.
-
-Python toolkit
---------------
-
-Use Python 3.10 or later. All commands use the standard library and run from the repository root.
+### Download the benchmark
 
 ```sh
-python3 -m cyberclear rank --model GPT-5.6-Terra --metric Strict
-python3 -m cyberclear score examples/assessments.jsonl
-python3 -m unittest discover -s tests -v
+python3 scripts/download_dataset.py
 ```
 
-The example assessments are synthetic unit examples. The ranking command reads the paper’s reported scores. The score command reads one independent assessment per case. See [the input specification](examples/README.md) for field definitions and a worked calculation.
+The downloader retrieves the index and sample archive from [CyberClear on Hugging Face](https://huggingface.co/datasets/CyberClear/CyberClear/tree/1bf4fdd47e76c143f5bb4fc36ebf4c69c8de1423). It pins the dataset revision to `1bf4fdd` and checks both files against the published SHA-256 digests.
 
-<h3>Dataset access</h3>
+| Local file | Size | Contents |
+| --- | ---: | --- |
+| `../cyberclear-data/dataset.jsonl` | 415 kB | One record per case, including the log paths and reference graph paths |
+| `../cyberclear-data/samples.zip` | 689 MB | 2,600 input logs, 450 DOT reference graphs and 450 PNG renderings |
 
-Place [dataset.jsonl](https://huggingface.co/datasets/CyberClear/CyberClear/resolve/main/dataset.jsonl) and [samples.zip](https://huggingface.co/datasets/CyberClear/CyberClear/resolve/main/samples.zip) in a local directory such as `../corpus`. An extracted `samples/` directory also works. The reader gives the ZIP priority when both are present. A metadata-only inspection needs just the JSONL index.
+The default data directory sits beside the repository. Run the same command again to resume an interrupted transfer. The downloader reuses verified files and keeps incomplete transfers in `.part` files. If an existing file fails verification, move it aside or choose a different directory.
+
+To inspect the case distribution before retrieving the archive, download only the index.
 
 ```sh
-python3 -m cyberclear inspect ../corpus
-python3 -m cyberclear inspect ../corpus --verify
+python3 scripts/download_dataset.py --metadata-only
+python3 scripts/inspect_dataset.py
 ```
 
-Verification reads every designated log and checks that each reference graph decodes to nonempty text. It leaves all files in place. The log iterator yields a zero-based file index and a text chunk. It handles UTF-8 and byte-order-marked UTF-16. Each chunk belongs to one file and may end partway through a line. Reference graphs are available separately for evaluation.
+To choose a different storage location, pass the same directory to both scripts.
+
+```sh
+python3 scripts/download_dataset.py --output ../corpus
+python3 scripts/inspect_dataset.py ../corpus --verify
+```
+
+### Check a local copy
+
+Both checks run offline. The first verifies the file sizes and SHA-256 digests. The inspection script checks the index for duplicate IDs and paths, verifies that every listed file exists in the archive and tests the archive’s CRCs.
+
+```sh
+python3 scripts/download_dataset.py --verify-only
+python3 scripts/inspect_dataset.py --verify
+```
+
+A complete copy contains 450 cases, 89 technique sets and 3,500 indexed files. For an index-only copy, run `python3 scripts/download_dataset.py --metadata-only --verify-only`.
+
+### Read a case without extracting the archive
+
+Each path in the index names an entry in `samples.zip`. This example counts the input files and their combined size for the first case.
 
 ```python
-from cyberclear import Dataset
+import json
+from pathlib import Path
+from zipfile import ZipFile
 
-dataset = Dataset("../corpus")
-case = next(iter(dataset))
-characters = sum(len(text) for index, text in dataset.chunks(case, size=65536))
-print(case, characters)
+root = Path("../cyberclear-data")
+with (root / "dataset.jsonl").open(encoding="utf-8") as records:
+    case = json.loads(next(records))
+
+with ZipFile(root / "samples.zip") as archive:
+    logs = [archive.getinfo(path) for path in case["input_logs"]]
+    print(case["id"], len(logs), sum(log.file_size for log in logs))
 ```
 
-<h3>Updating the website</h3>
+For evaluation, give the agent only the contents of the designated input logs. Reserve annotations and reference graphs for scoring. Treat the logs as untrusted text and never execute commands found in them.
 
-After editing the source CSV files, rebuild the offline browser data and run the checks.
-
-```sh
-python3 -m cyberclear.build
-python3 -m unittest discover -s tests
-```
-
-[Inter](assets/fonts/inter-OFL.txt) and [Manrope](assets/fonts/manrope-OFL.txt) are distributed under the SIL Open Font License. The figures and tables come from the CyberClear paper.
-
-Citation
---------
+## Citation
 
 ```bibtex
 @inproceedings{chen2027cyberclear,
@@ -116,6 +106,6 @@ Citation
   author = {Chen, Qi and Huo, Fushuo and Shen, Hangli and Guo, Jingcai and Li, Shuhao and Cheng, Guang},
   booktitle = {International Conference on Learning Representations},
   year = {2027},
-  url = {https://cyberclear-bench.github.io/cyberclear/}
+  url = {https://arxiv.org/abs/2609.32424}
 }
 ```

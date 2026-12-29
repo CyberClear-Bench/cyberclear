@@ -1,6 +1,0 @@
-Framework,Qwen3.8-Max (M),DeepSeek-V4-Flash (M),GPT-5.6-Terra (M),Total tokens (M),Cost (USD)
-CAMEL,105,100,90,295,92.98
-CAMEL + Tools,114,112,103,329,120.63
-AgentScope-V2,120,100,80,300,112.48
-AgentScope-V2 + Tools,119,107,106,332,119.07
-CyberProvenance,106,103,79,288,98.24

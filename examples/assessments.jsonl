@@ -1,2 +1,0 @@
-{"id":"demo-single","steps":[0.95],"detail":{"entities":{"reference":2,"predicted":2,"matches":[1,1]},"relations":{"reference":1,"predicted":1,"matches":[1]},"attributes":{"reference":2,"predicted":2,"matches":[0.75,0.5]}},"scenario":0.9,"compiled":true}
-{"id":"demo-multi","steps":[1,0.5,1],"prefix":1,"detail":{"entities":{"reference":5,"predicted":5,"matches":[1,1,1,1,1]},"relations":{"reference":4,"predicted":4,"matches":[1]},"attributes":{"reference":2,"predicted":1,"matches":[0.75]}},"scenario":0.65,"compiled":true}
